@@ -1,0 +1,27 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "no-trackers",
+  "name": "NoTrackers",
+  "version": "1.0.0",
+  "description": "Automatically removes tracking elements from links you send. The rest of the link stays as it is.",
+  "author": "Wailscord",
+  "permissions": ["network", "storage"],
+  "settings": [
+    {
+      "key": "referrals",
+      "label": "Remove referral codes too",
+      "description": "Shops use them to pay the person who shared a link.",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "update",
+      "label": "Keep the rules up to date",
+      "description": "Loads the current ClearURLs rules from GitHub once a day.",
+      "type": "bool",
+      "default": true
+    }
+  ],
+  "frontend": "dist/index.js"
+}

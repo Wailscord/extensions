@@ -1,0 +1,46 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "who-reacted",
+  "name": "WhoReacted",
+  "version": "1.0.0",
+  "description": "Shows the avatars of the people who reacted next to each reaction.",
+  "author": "Wailscord",
+  "permissions": [
+    "discord.read"
+  ],
+  "settings": [
+    {
+      "key": "clickable",
+      "label": "Open profiles",
+      "type": "bool",
+      "default": true,
+      "description": "A click on an avatar opens the profile. Otherwise it uses the reaction."
+    },
+    {
+      "key": "reactionLimit",
+      "label": "Reactions per message",
+      "type": "number",
+      "default": 8,
+      "description": "Messages with more different reactions show no avatars."
+    },
+    {
+      "key": "userLimit",
+      "label": "People per reaction",
+      "type": "number",
+      "default": 0,
+      "description": "Reactions with more people show no avatars. With 0 there is no limit."
+    },
+    {
+      "key": "readOnly",
+      "label": "Show in read-only channels",
+      "type": "bool",
+      "default": true,
+      "description": "For example in announcement channels where you can't write."
+    }
+  ],
+  "frontend": "dist/index.js",
+  "styles": [
+    "dist/index.css"
+  ]
+}

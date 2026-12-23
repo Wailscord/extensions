@@ -1,0 +1,85 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "pinnable-dms",
+  "name": "PinnableDMs",
+  "version": "1.0.0",
+  "description": "Pins DMs and groups to the top of your DM list. Right-click a conversation to pin, unpin or move it, or to sort pins into categories.",
+  "author": "Wailscord",
+  "permissions": [
+    "storage"
+  ],
+  "tools": [
+    {
+      "name": "list_pins",
+      "title": "List DM categories",
+      "description": "Lists the categories of pinned DMs and how many conversations each one has.",
+      "class": "read",
+      "frontend": true
+    },
+    {
+      "name": "pin_dm",
+      "title": "Pin DM",
+      "description": "Pins a DM or group to the top of the user's DM list, in a category if you name one. A category that doesn't exist is created.",
+      "class": "write",
+      "input": {
+        "type": "object",
+        "required": [
+          "channel_id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "description": "ID of the DM or group"
+          },
+          "category": {
+            "type": "string",
+            "description": "Name of the category",
+            "minLength": 1,
+            "maxLength": 50
+          }
+        }
+      },
+      "references": [
+        {
+          "argument": "channel_id",
+          "kind": "channel",
+          "access": "write"
+        }
+      ],
+      "frontend": true
+    },
+    {
+      "name": "unpin_dm",
+      "title": "Unpin DM",
+      "description": "Removes a DM or group from the pinned ones.",
+      "class": "write",
+      "input": {
+        "type": "object",
+        "required": [
+          "channel_id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "description": "ID of the DM or group"
+          }
+        }
+      },
+      "references": [
+        {
+          "argument": "channel_id",
+          "kind": "channel",
+          "access": "write"
+        }
+      ],
+      "frontend": true
+    }
+  ],
+  "frontend": "dist/index.js",
+  "styles": [
+    "dist/index.css"
+  ]
+}

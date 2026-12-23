@@ -1,0 +1,34 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "implicit-relationships",
+  "name": "ImplicitRelationships",
+  "version": "1.0.0",
+  "description": "Adds an Implicit tab to the Friends page. It lists people you often interact with who aren't your friends, according to Discord.",
+  "author": "Wailscord",
+  "permissions": [
+    "discord.read"
+  ],
+  "settings": [
+    {
+      "key": "by_affinity",
+      "label": "Closest people first",
+      "type": "bool",
+      "default": true,
+      "description": "Turn it off to sort by name."
+    }
+  ],
+  "tools": [
+    {
+      "name": "list_implicit",
+      "title": "List implicit relationships",
+      "description": "Lists people the user often interacts with who aren't their friends, according to Discord. The closest come first.",
+      "class": "read",
+      "frontend": true
+    }
+  ],
+  "frontend": "dist/index.js",
+  "styles": [
+    "dist/index.css"
+  ]
+}

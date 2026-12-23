@@ -1,0 +1,21 @@
+.dearrow-toggle {
+  position: absolute;
+  top: 10px;
+  inset-inline-end: 12px;
+  display: flex;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+.dearrow-toggle[aria-pressed="false"] {
+  filter: grayscale(1);
+}
+
+.phone .dearrow-toggle {
+  top: 2px;
+  inset-inline-end: 4px;
+  padding: 8px;
+}

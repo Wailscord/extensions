@@ -1,0 +1,159 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "custom-rpc",
+  "name": "CustomRPC",
+  "version": "1.0.0",
+  "description": "Shows an activity of your choice in your status, with your own text, pictures, buttons and time.",
+  "author": "Wailscord",
+  "permissions": [
+    "discord.read",
+    "discord.write",
+    "discord.gateway",
+    "storage"
+  ],
+  "tools": [
+    {
+      "name": "get_activity",
+      "title": "Get custom activity",
+      "description": "Returns the custom activity in the user's status and the names of the saved profiles.",
+      "class": "read",
+      "frontend": true
+    },
+    {
+      "name": "set_activity",
+      "title": "Set custom activity",
+      "description": "Shows an activity in the user's status, visible to everyone who can see the user. It is saved as a profile, and an existing one with the same name is replaced.",
+      "class": "write",
+      "frontend": true,
+      "input": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "profile": {
+            "type": "string",
+            "description": "Name of the profile to save it in, \"Agent\" by default"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the activity, for example a game"
+          },
+          "type": {
+            "type": "string",
+            "description": "Verb in front of the name",
+            "enum": [
+              "playing",
+              "streaming",
+              "listening",
+              "watching",
+              "competing"
+            ]
+          },
+          "details": {
+            "type": "string",
+            "description": "First line"
+          },
+          "state": {
+            "type": "string",
+            "description": "Second line"
+          },
+          "stream_url": {
+            "type": "string",
+            "description": "Twitch or YouTube address, required for streaming"
+          },
+          "application_id": {
+            "type": "string",
+            "description": "ID of a Discord application the user owns, required for pictures"
+          },
+          "large_image": {
+            "type": "string",
+            "description": "Address or asset name of the large picture"
+          },
+          "large_text": {
+            "type": "string",
+            "description": "Tooltip of the large picture"
+          },
+          "small_image": {
+            "type": "string",
+            "description": "Address or asset name of the small picture"
+          },
+          "small_text": {
+            "type": "string",
+            "description": "Tooltip of the small picture"
+          },
+          "start": {
+            "type": "string",
+            "description": "Start time in ISO 8601. Without start and end the time counts from now."
+          },
+          "end": {
+            "type": "string",
+            "description": "End time in ISO 8601"
+          },
+          "party_size": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "party_max": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "buttons": {
+            "type": "array",
+            "maxItems": 2,
+            "items": {
+              "type": "object",
+              "required": [
+                "label",
+                "url"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "description": "Label"
+                },
+                "url": {
+                  "type": "string",
+                  "description": "Web address"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "use_profile",
+      "title": "Use activity profile",
+      "description": "Shows a saved profile in the user's status.",
+      "class": "write",
+      "frontend": true,
+      "input": {
+        "type": "object",
+        "required": [
+          "profile"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "profile": {
+            "type": "string",
+            "description": "Name of the profile"
+          }
+        }
+      }
+    },
+    {
+      "name": "clear_activity",
+      "title": "Clear custom activity",
+      "description": "Removes the custom activity from the user's status. The profiles stay.",
+      "class": "write",
+      "frontend": true
+    }
+  ],
+  "frontend": "dist/index.js",
+  "styles": [
+    "dist/index.css"
+  ]
+}

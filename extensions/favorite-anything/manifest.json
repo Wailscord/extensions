@@ -1,0 +1,167 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "favorite-anything",
+  "name": "FavoriteAnything",
+  "version": "1.0.0",
+  "description": "Adds any picture, video or file from a chat to your favorites, like GIFs. Find and send them again from the tab Favorites in the picker.",
+  "author": "Wailscord",
+  "permissions": [
+    "discord.read",
+    "discord.write",
+    "storage"
+  ],
+  "tools": [
+    {
+      "name": "list",
+      "title": "List favorite files",
+      "description": "Lists the files from one channel that the user added to their favorites, newest first.",
+      "class": "read",
+      "frontend": true,
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "description": "Channel ID"
+          },
+          "query": {
+            "type": "string",
+            "description": "Words in the name"
+          },
+          "kind": {
+            "type": "string",
+            "description": "Only this kind",
+            "enum": [
+              "image",
+              "video",
+              "audio",
+              "file"
+            ]
+          }
+        },
+        "required": [
+          "channel_id"
+        ]
+      },
+      "references": [
+        {
+          "argument": "channel_id",
+          "kind": "channel",
+          "access": "read"
+        }
+      ]
+    },
+    {
+      "name": "add",
+      "title": "Add favorite file",
+      "description": "Adds a file from a message to the user's favorites.",
+      "class": "write",
+      "frontend": true,
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "attachment": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "string"
+            },
+            "description": "Channel ID, message ID and attachment ID, in this order"
+          }
+        },
+        "required": [
+          "attachment"
+        ]
+      },
+      "references": [
+        {
+          "argument": "attachment",
+          "kind": "attachment",
+          "access": "read"
+        }
+      ]
+    },
+    {
+      "name": "remove",
+      "title": "Remove favorite file",
+      "description": "Removes a file from the user's favorites. The message with the file stays.",
+      "class": "write",
+      "frontend": true,
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "attachment": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "string"
+            },
+            "description": "Channel ID, message ID and attachment ID, in this order"
+          }
+        },
+        "required": [
+          "attachment"
+        ]
+      },
+      "references": [
+        {
+          "argument": "attachment",
+          "kind": "attachment",
+          "access": "read"
+        }
+      ]
+    },
+    {
+      "name": "send",
+      "title": "Send favorite file",
+      "description": "Sends a favorite file to a channel as a link, which shows the picture, video or file.",
+      "class": "write",
+      "frontend": true,
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "attachment": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "string"
+            },
+            "description": "Channel ID, message ID and attachment ID, in this order"
+          },
+          "channel_id": {
+            "type": "string",
+            "description": "ID of the channel to send it to"
+          }
+        },
+        "required": [
+          "attachment",
+          "channel_id"
+        ]
+      },
+      "references": [
+        {
+          "argument": "attachment",
+          "kind": "attachment",
+          "access": "read"
+        },
+        {
+          "argument": "channel_id",
+          "kind": "channel",
+          "access": "write"
+        }
+      ]
+    }
+  ],
+  "frontend": "dist/index.js",
+  "styles": [
+    "dist/index.css"
+  ]
+}

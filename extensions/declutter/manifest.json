@@ -1,0 +1,138 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "declutter",
+  "name": "Declutter",
+  "version": "1.0.0",
+  "description": "Hides parts of the client you don't need to chat, such as the shop, boosts, tips, offers and profile effects. You choose which ones.",
+  "author": "Wailscord",
+  "settings": [
+    {
+      "key": "dms_nitro",
+      "label": "Nitro above the DM list",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "dms_shop",
+      "label": "Shop above the DM list",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "dms_quests",
+      "label": "Quests above the DM list",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "dms_library",
+      "label": "Library above the DM list",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "dms_familyCenter",
+      "label": "Family Center above the DM list",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "friends_activeNow",
+      "label": "Active Now beside the friends list",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "server_boostGoal",
+      "label": "Boost goal of servers",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "server_shop",
+      "label": "Server shop",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "quests_bar",
+      "label": "Promoted quests above your account",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "quests_embeds",
+      "label": "Quests in messages",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "account_orbs",
+      "label": "Orbs in the account menu",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "composer_gift",
+      "label": "Gift button",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "notices_offers",
+      "label": "Offers at the top of the window",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "tips",
+      "label": "Tips about new features",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "newBadges",
+      "label": "The word New beside features",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "user_profileEffect",
+      "label": "Profile effects",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "user_profileFrame",
+      "label": "Profile frames",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "user_nameplate",
+      "label": "Nameplates",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "user_nameStyle",
+      "label": "Styled names",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "user_avatarDecoration",
+      "label": "Avatar decorations",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "user_serverTag",
+      "label": "Server tags",
+      "type": "bool",
+      "default": false
+    }
+  ],
+  "frontend": "dist/index.js"
+}

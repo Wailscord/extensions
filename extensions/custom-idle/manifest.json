@@ -1,0 +1,29 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "custom-idle",
+  "name": "CustomIdle",
+  "version": "1.0.0",
+  "description": "Changes how long it takes until your status turns to idle, or turns that off.",
+  "author": "Wailscord",
+  "settings": [
+    {
+      "key": "after",
+      "label": "Minutes until idle",
+      "description": "0 means your status never turns to idle by itself. Locking the computer still does it.",
+      "type": "number",
+      "default": 10
+    },
+    {
+      "key": "stay",
+      "label": "Stay idle when I come back",
+      "description": "Your status stays idle until you choose Go Online in the notice.",
+      "type": "bool",
+      "default": false
+    }
+  ],
+  "frontend": "dist/index.js",
+  "styles": [
+    "dist/index.css"
+  ]
+}

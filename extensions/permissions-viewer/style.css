@@ -1,0 +1,119 @@
+.permissions-viewer {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 16px;
+  height: min(480px, 60vh);
+}
+
+.permissions-viewer > * {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.permissions-viewer-subjects {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.permissions-viewer-subjects button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 8px;
+  background: none;
+  color: var(--text-default);
+  font-size: 14px;
+  text-align: start;
+  cursor: pointer;
+}
+
+.permissions-viewer-subjects button > span:not(.permissions-viewer-dot) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.permissions-viewer-subjects button:hover {
+  background: var(--background-mod-subtle);
+}
+
+.permissions-viewer-subjects button[aria-selected="true"] {
+  background: var(--background-mod-normal);
+}
+
+.permissions-viewer-dot {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.permissions-viewer-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 4px 16px 4px 4px;
+  list-style: none;
+}
+
+.permissions-viewer-entries li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.permissions-viewer-entries li > :nth-child(3) {
+  margin-inline-start: auto;
+  text-align: end;
+}
+
+.permissions-viewer-allowed {
+  display: inline-flex;
+  color: var(--text-feedback-positive);
+}
+
+.permissions-viewer-denied {
+  display: inline-flex;
+  color: var(--text-feedback-critical);
+}
+
+.permissions-viewer-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-height: 140px;
+  margin-top: 8px;
+  overflow-y: auto;
+}
+
+.permissions-viewer-chips > span {
+  padding: 2px 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  color: var(--text-default);
+  font-size: 12px;
+}
+
+.permissions-viewer-more {
+  margin-top: 8px;
+  padding: 0;
+  background: none;
+  color: var(--text-link);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .permissions-viewer {
+    grid-template-rows: auto 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .permissions-viewer-subjects {
+    max-height: 160px;
+  }
+}

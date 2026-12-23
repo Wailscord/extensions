@@ -1,0 +1,32 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "client-badges",
+  "name": "ClientBadges",
+  "version": "1.0.0",
+  "description": "Shows the badges that other Discord client mods give their users and contributors, such as Vencord, BetterDiscord and Aliucord.",
+  "author": "Wailscord",
+  "permissions": [
+    "network"
+  ],
+  "settings": [
+    {
+      "key": "hidden",
+      "label": "Hide badges of",
+      "description": "Names of client mods, separated by commas. For example: badgevault, reviewdb",
+      "type": "string",
+      "default": ""
+    },
+    {
+      "key": "personal",
+      "label": "Personal badges",
+      "description": "Loads pictures from the sites of the client mods. Such a site can see that you looked at a profile.",
+      "type": "bool",
+      "default": true
+    }
+  ],
+  "frontend": "dist/index.js",
+  "styles": [
+    "dist/index.css"
+  ]
+}

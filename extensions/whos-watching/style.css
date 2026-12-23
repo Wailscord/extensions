@@ -1,0 +1,30 @@
+.whos-watching {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 8px 8px;
+}
+
+.whos-watching-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.whos-watching-list button {
+  padding: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+.whos-watching-more {
+  display: grid;
+  place-items: center;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 12px;
+  background: var(--background-mod-normal);
+  color: var(--text-default);
+  font-size: 12px;
+}

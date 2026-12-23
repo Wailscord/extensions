@@ -1,0 +1,64 @@
+.message-version-control-above {
+  margin-bottom: 2px;
+}
+
+.message-version-control-old {
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.message-version-control-old small {
+  font-size: 11px;
+}
+
+.message-version-control-deleted {
+  color: var(--text-feedback-critical);
+}
+
+.message-version-control-note button {
+  padding: 0 4px;
+  background: none;
+  color: var(--text-link);
+  font: inherit;
+  cursor: pointer;
+}
+
+.message-version-control-viewer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.message-version-control-viewer ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.message-version-control-row {
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--background-mod-subtle);
+  overflow-wrap: anywhere;
+}
+
+.message-version-control-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.message-version-control-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.message-version-control-open {
+  margin-top: 16px;
+}

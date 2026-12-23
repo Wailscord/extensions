@@ -1,0 +1,19 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "download-all-attachments",
+  "name": "DownloadAllAttachments",
+  "version": "1.0.0",
+  "description": "Adds a button to messages with several files that saves all of them into a folder. Files with the same name are kept.",
+  "author": "Wailscord",
+  "settings": [
+    {
+      "key": "ask",
+      "label": "Ask for the folder each time",
+      "type": "bool",
+      "default": false,
+      "description": "Otherwise the files go to the folder you chose last."
+    }
+  ],
+  "frontend": "dist/index.js"
+}

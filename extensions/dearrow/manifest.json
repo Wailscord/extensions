@@ -1,0 +1,52 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "dearrow",
+  "name": "Dearrow",
+  "version": "1.0.0",
+  "description": "Replaces sensational titles and thumbnails of YouTube videos with better ones from the DeArrow community.",
+  "author": "Wailscord",
+  "permissions": [
+    "network"
+  ],
+  "settings": [
+    {
+      "key": "replace",
+      "label": "Replace",
+      "type": "select",
+      "default": "all",
+      "options": [
+        {
+          "value": "all",
+          "label": "Titles and thumbnails"
+        },
+        {
+          "value": "titles",
+          "label": "Titles"
+        },
+        {
+          "value": "thumbnails",
+          "label": "Thumbnails"
+        }
+      ]
+    },
+    {
+      "key": "automatic",
+      "label": "Replace automatically",
+      "type": "bool",
+      "default": true,
+      "description": "Otherwise you see the original until you click the button."
+    },
+    {
+      "key": "button",
+      "label": "Show button",
+      "type": "bool",
+      "default": true,
+      "description": "The button on a video switches between the original and the replacement."
+    }
+  ],
+  "frontend": "dist/index.js",
+  "styles": [
+    "dist/index.css"
+  ]
+}

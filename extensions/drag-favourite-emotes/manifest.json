@@ -1,0 +1,16 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "drag-favourite-emotes",
+  "name": "DragFavouriteEmotes",
+  "version": "1.0.0",
+  "description": "Changes the order of your favorite emoji. Drag them in the emoji picker, or arrange them in the settings.",
+  "author": "Wailscord",
+  "permissions": [
+    "discord.write"
+  ],
+  "frontend": "dist/index.js",
+  "styles": [
+    "dist/index.css"
+  ]
+}

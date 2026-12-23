@@ -1,0 +1,19 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "unlimited-accounts",
+  "name": "UnlimitedAccounts",
+  "version": "1.0.0",
+  "description": "Lets you save more than 5 accounts for quick switching.",
+  "author": "Wailscord",
+  "settings": [
+    {
+      "key": "max",
+      "label": "Most accounts",
+      "description": "0 means no limit.",
+      "type": "number",
+      "default": 0
+    }
+  ],
+  "frontend": "dist/index.js"
+}

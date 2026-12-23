@@ -1,0 +1,40 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "ghosted",
+  "name": "Ghosted",
+  "version": "1.0.0",
+  "description": "Shows a small ghost beside a DM when the last message is from the other person and you haven't answered.",
+  "author": "Wailscord",
+  "permissions": [
+    "discord.read",
+    "storage"
+  ],
+  "settings": [
+    {
+      "key": "groups",
+      "label": "Group DMs",
+      "type": "bool",
+      "default": true,
+      "description": "Shows the ghost for group DMs too."
+    },
+    {
+      "key": "bots",
+      "label": "Bots",
+      "type": "bool",
+      "default": false,
+      "description": "Shows the ghost for DMs from bots too."
+    },
+    {
+      "key": "hours",
+      "label": "Hide after hours",
+      "description": "Hides the ghost when the message is older than this. 0 keeps it forever.",
+      "type": "number",
+      "default": 0
+    }
+  ],
+  "frontend": "dist/index.js",
+  "styles": [
+    "dist/index.css"
+  ]
+}

@@ -1,0 +1,22 @@
+.read-all-notifications-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  align-self: center;
+  width: 40px;
+  height: 40px;
+  margin: 0 auto;
+  border-radius: 12px;
+  background: var(--background-mod-subtle);
+  color: var(--text-feedback-positive);
+  cursor: pointer;
+}
+
+.read-all-notifications-button:hover:enabled {
+  background: var(--background-mod-normal);
+}
+
+.read-all-notifications-button:disabled {
+  color: var(--text-muted);
+  cursor: default;
+}

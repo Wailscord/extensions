@@ -1,0 +1,10 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "copy-user-url",
+  "name": "CopyUserURL",
+  "version": "1.0.0",
+  "description": "Adds Copy User URL to the menu of a user.",
+  "author": "Wailscord",
+  "frontend": "dist/index.js"
+}

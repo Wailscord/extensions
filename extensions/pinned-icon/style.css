@@ -1,0 +1,7 @@
+.pinned-icon {
+  position: absolute;
+  top: 4px;
+  inset-inline-end: 8px;
+  display: flex;
+  color: var(--text-muted);
+}

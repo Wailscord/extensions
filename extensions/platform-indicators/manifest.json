@@ -1,0 +1,10 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "platform-indicators",
+  "name": "PlatformIndicators",
+  "version": "1.0.0",
+  "description": "Shows the phone icon for people on their phone in every status, such as idle, do not disturb and streaming. Discord shows it only for online.",
+  "author": "Wailscord",
+  "frontend": "dist/index.js"
+}

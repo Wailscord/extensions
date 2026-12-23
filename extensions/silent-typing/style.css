@@ -1,0 +1,50 @@
+.silent-typing-icon {
+  position: relative;
+  display: flex;
+}
+
+.silent-typing-icon[data-hidden="true"]::after {
+  position: absolute;
+  inset: 50% -1px auto;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--status-danger);
+  content: "";
+  rotate: -45deg;
+}
+
+.silent-typing-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.silent-typing-add {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 8px;
+}
+
+.silent-typing-places {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.silent-typing-place {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.silent-typing-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.phone .silent-typing-add {
+  grid-template-columns: 1fr;
+}

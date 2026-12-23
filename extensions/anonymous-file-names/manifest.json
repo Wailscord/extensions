@@ -1,0 +1,52 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "anonymous-file-names",
+  "name": "AnonymousFileNames",
+  "version": "1.0.0",
+  "description": "Automatically anonymizes file names when uploading files. A button on each file in the message box keeps its real name.",
+  "author": "Wailscord",
+  "settings": [
+    {
+      "key": "method",
+      "label": "New name",
+      "type": "select",
+      "default": "random",
+      "options": [
+        {
+          "value": "random",
+          "label": "Random characters"
+        },
+        {
+          "value": "fixed",
+          "label": "Always the same name"
+        },
+        {
+          "value": "timestamp",
+          "label": "Time of the upload"
+        }
+      ]
+    },
+    {
+      "key": "length",
+      "label": "Number of random characters",
+      "type": "number",
+      "default": 7
+    },
+    {
+      "key": "name",
+      "label": "The same name for every file",
+      "description": "Without the file extension.",
+      "type": "string",
+      "default": "image"
+    },
+    {
+      "key": "always",
+      "label": "Anonymize every file",
+      "description": "If you turn this off, use the button on a file.",
+      "type": "bool",
+      "default": true
+    }
+  ],
+  "frontend": "dist/index.js"
+}

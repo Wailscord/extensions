@@ -1,0 +1,26 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "always-trust",
+  "name": "AlwaysTrust",
+  "version": "1.0.0",
+  "description": "Opens links and files without asking first. Domains that Discord blocks as harmful still show a warning.",
+  "author": "Wailscord",
+  "settings": [
+    {
+      "key": "links",
+      "label": "Trust all websites",
+      "description": "Opens links to other sites right away.",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "files",
+      "label": "Trust all files",
+      "description": "Opens file types that can contain a program right away.",
+      "type": "bool",
+      "default": true
+    }
+  ],
+  "frontend": "dist/index.js"
+}

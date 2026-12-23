@@ -1,0 +1,10 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "gif-links",
+  "name": "GifLinks",
+  "version": "1.0.0",
+  "description": "Makes picking a GIF insert its link into the message box instead of sending it right away.",
+  "author": "Wailscord",
+  "frontend": "dist/index.js"
+}

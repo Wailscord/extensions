@@ -1,0 +1,153 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "fake-nitro",
+  "name": "FakeNitro",
+  "version": "1.0.0",
+  "description": "Sends emoji and stickers you can't use without Nitro as links, unlocks color themes on this device and higher stream quality. Discord never hears that you have Nitro.",
+  "author": "Wailscord",
+  "settings": [
+    {
+      "key": "emoji",
+      "label": "Send fake emoji",
+      "description": "Sends emoji that need Nitro as links.",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "emojiSize",
+      "label": "Emoji size",
+      "type": "select",
+      "default": "48",
+      "options": [
+        {
+          "value": "16",
+          "label": "16 px"
+        },
+        {
+          "value": "32",
+          "label": "32 px"
+        },
+        {
+          "value": "48",
+          "label": "48 px"
+        },
+        {
+          "value": "56",
+          "label": "56 px"
+        },
+        {
+          "value": "64",
+          "label": "64 px"
+        },
+        {
+          "value": "96",
+          "label": "96 px"
+        },
+        {
+          "value": "128",
+          "label": "128 px"
+        },
+        {
+          "value": "160",
+          "label": "160 px"
+        },
+        {
+          "value": "256",
+          "label": "256 px"
+        },
+        {
+          "value": "512",
+          "label": "512 px"
+        }
+      ]
+    },
+    {
+      "key": "stickers",
+      "label": "Send fake stickers",
+      "description": "Sends stickers that need Nitro as links.",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "stickerSize",
+      "label": "Sticker size",
+      "type": "select",
+      "default": "160",
+      "options": [
+        {
+          "value": "16",
+          "label": "16 px"
+        },
+        {
+          "value": "32",
+          "label": "32 px"
+        },
+        {
+          "value": "48",
+          "label": "48 px"
+        },
+        {
+          "value": "56",
+          "label": "56 px"
+        },
+        {
+          "value": "64",
+          "label": "64 px"
+        },
+        {
+          "value": "96",
+          "label": "96 px"
+        },
+        {
+          "value": "128",
+          "label": "128 px"
+        },
+        {
+          "value": "160",
+          "label": "160 px"
+        },
+        {
+          "value": "256",
+          "label": "256 px"
+        },
+        {
+          "value": "512",
+          "label": "512 px"
+        }
+      ]
+    },
+    {
+      "key": "masked",
+      "label": "Hide links behind text",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "linkText",
+      "label": "Link text",
+      "description": "{{NAME}} becomes the name of the emoji or sticker.",
+      "type": "string",
+      "default": "{{NAME}}"
+    },
+    {
+      "key": "show",
+      "label": "Show fake emoji and stickers as real ones",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "themes",
+      "label": "Unlock color themes",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "streams",
+      "label": "Unlock stream quality",
+      "type": "bool",
+      "default": true
+    }
+  ],
+  "frontend": "dist/index.js"
+}

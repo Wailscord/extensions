@@ -1,0 +1,95 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "draft-navigator",
+  "name": "DraftNavigator",
+  "version": "1.0.0",
+  "description": "Search unsent drafts, preview their text, and jump to the channel.",
+  "author": "Wailscord",
+  "settings": [
+    {
+      "key": "button",
+      "label": "Show the button in the message box",
+      "type": "bool",
+      "default": true
+    }
+  ],
+  "tools": [
+    {
+      "name": "list_drafts",
+      "title": "Count unsent messages",
+      "description": "Says how many unsent texts the user has in servers and in direct messages. It names no channels and returns no text, because the user may not want to share all of them. Use read_draft for a channel you know.",
+      "frontend": true,
+      "class": "read",
+      "input": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "read_draft",
+      "title": "Read an unsent message",
+      "description": "Returns the text the user has typed in a channel but not sent.",
+      "frontend": true,
+      "class": "read",
+      "input": {
+        "type": "object",
+        "required": [
+          "channel_id"
+        ],
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "description": "Channel ID"
+          }
+        }
+      },
+      "references": [
+        {
+          "argument": "channel_id",
+          "kind": "channel"
+        }
+      ]
+    },
+    {
+      "name": "write_draft",
+      "title": "Write an unsent message",
+      "description": "Puts a text in the message box of a channel without sending it, so that the user can check it first. It refuses to overwrite a text of the user unless replace is true.",
+      "frontend": true,
+      "class": "write",
+      "input": {
+        "type": "object",
+        "required": [
+          "channel_id",
+          "text"
+        ],
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "description": "Channel ID"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 4000,
+            "description": "The new text. An empty text clears the message box."
+          },
+          "replace": {
+            "type": "boolean",
+            "description": "Overwrite the text that is there"
+          }
+        }
+      },
+      "references": [
+        {
+          "argument": "channel_id",
+          "kind": "channel",
+          "access": "write"
+        }
+      ]
+    }
+  ],
+  "frontend": "dist/index.js",
+  "styles": [
+    "dist/index.css"
+  ]
+}

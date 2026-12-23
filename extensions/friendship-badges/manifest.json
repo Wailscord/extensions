@@ -1,0 +1,22 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "friendship-badges",
+  "name": "FriendshipBadges",
+  "version": "1.0.0",
+  "description": "Adds a badge to the profiles of your friends that shows how long you have been friends.",
+  "author": "Wailscord",
+  "settings": [
+    {
+      "key": "chat",
+      "label": "Mark friends in chat",
+      "type": "bool",
+      "default": false,
+      "description": "Shows a small icon beside the messages of your friends."
+    }
+  ],
+  "frontend": "dist/index.js",
+  "styles": [
+    "dist/index.css"
+  ]
+}

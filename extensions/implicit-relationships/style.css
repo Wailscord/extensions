@@ -1,0 +1,34 @@
+.implicit-relationships {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 20px;
+}
+
+.implicit-relationships ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.implicit-relationships-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  background: none;
+  text-align: start;
+  cursor: pointer;
+}
+
+.implicit-relationships-row:hover {
+  background: var(--background-mod-subtle);
+}
+
+.implicit-relationships-row > span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}

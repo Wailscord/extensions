@@ -1,0 +1,24 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "silent-typing",
+  "name": "SilentTyping",
+  "version": "1.0.0",
+  "description": "Hide that you are typing. A button in the message box switches it for each channel.",
+  "author": "Wailscord",
+  "permissions": [
+    "storage"
+  ],
+  "settings": [
+    {
+      "key": "button",
+      "label": "Show the button in the message box",
+      "type": "bool",
+      "default": true
+    }
+  ],
+  "frontend": "dist/index.js",
+  "styles": [
+    "dist/index.css"
+  ]
+}

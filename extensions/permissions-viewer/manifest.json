@@ -1,0 +1,84 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "permissions-viewer",
+  "name": "PermissionsViewer",
+  "version": "1.0.0",
+  "description": "Shows the permissions of a member or channel, and of the roles of a server. For each permission of a member it says which role gives it.",
+  "author": "Wailscord",
+  "settings": [
+    {
+      "key": "profile",
+      "label": "Show in profiles",
+      "type": "bool",
+      "default": true,
+      "description": "Lists a member's permissions in their profile."
+    }
+  ],
+  "tools": [
+    {
+      "name": "view_permissions",
+      "title": "View permissions",
+      "description": "Shows permissions in a server. With member it returns what a member may do and which role allows it, in the channel channel_id if you give one. Without member it returns the permissions of the server's roles, or the channel's own settings for roles and members if you give channel_id.",
+      "class": "read",
+      "input": {
+        "type": "object",
+        "required": [
+          "guild_id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "guild_id": {
+            "type": "string",
+            "description": "ID of the server"
+          },
+          "channel_id": {
+            "type": "string",
+            "description": "ID of a channel in the server"
+          },
+          "member": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "string"
+            },
+            "description": "Server ID and user ID of a member, in this order"
+          },
+          "role": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "string"
+            },
+            "description": "Server ID and role ID, in this order. Returns only this role"
+          }
+        }
+      },
+      "references": [
+        {
+          "argument": "guild_id",
+          "kind": "guild"
+        },
+        {
+          "argument": "channel_id",
+          "kind": "channel"
+        },
+        {
+          "argument": "member",
+          "kind": "member"
+        },
+        {
+          "argument": "role",
+          "kind": "role"
+        }
+      ],
+      "frontend": true
+    }
+  ],
+  "frontend": "dist/index.js",
+  "styles": [
+    "dist/index.css"
+  ]
+}

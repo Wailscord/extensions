@@ -1,0 +1,40 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "friend-codes",
+  "name": "FriendCodes",
+  "version": "1.0.0",
+  "description": "Creates links that add you as a friend. They are on the Add Friend page.",
+  "author": "Wailscord",
+  "permissions": [
+    "discord.read",
+    "discord.write"
+  ],
+  "tools": [
+    {
+      "name": "list_codes",
+      "title": "List friend codes",
+      "description": "Lists the user's friend codes. Anyone who opens such a link becomes the user's friend.",
+      "class": "read",
+      "frontend": true
+    },
+    {
+      "name": "create_code",
+      "title": "Create friend code",
+      "description": "Creates a friend code and returns its link. Anyone who opens it becomes the user's friend.",
+      "class": "write",
+      "frontend": true
+    },
+    {
+      "name": "revoke_codes",
+      "title": "Revoke friend codes",
+      "description": "Makes all of the user's friend codes invalid.",
+      "class": "destructive",
+      "frontend": true
+    }
+  ],
+  "frontend": "dist/index.js",
+  "styles": [
+    "dist/index.css"
+  ]
+}

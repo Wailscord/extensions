@@ -1,0 +1,154 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "message-version-control",
+  "name": "MessageVersionControl",
+  "version": "1.0.0",
+  "description": "Keeps deleted messages in the chat and shows earlier versions of edited ones. A log lists all of them.",
+  "author": "Wailscord",
+  "permissions": [
+    "storage"
+  ],
+  "settings": [
+    {
+      "key": "deletions",
+      "label": "Keep deleted messages",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "edits",
+      "label": "Keep earlier versions of edited messages",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "inline",
+      "label": "Show them in the chat",
+      "type": "bool",
+      "default": true,
+      "description": "Turn it off to see them only in the message log."
+    },
+    {
+      "key": "servers",
+      "label": "Log servers",
+      "type": "bool",
+      "default": true,
+      "description": "Turn it off to log only DMs and groups."
+    },
+    {
+      "key": "muted",
+      "label": "Log muted channels",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "bots",
+      "label": "Log bots",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "self",
+      "label": "Log my own messages",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "ignored",
+      "label": "Never log",
+      "description": "IDs of people, channels or servers, separated by commas.",
+      "type": "string",
+      "default": ""
+    },
+    {
+      "key": "keep",
+      "label": "Keep the log after a restart",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "limit",
+      "label": "Messages in the log",
+      "type": "number",
+      "default": 500
+    },
+    {
+      "key": "days",
+      "label": "Delete after days",
+      "description": "0 keeps them until the log is full.",
+      "type": "number",
+      "default": 30
+    }
+  ],
+  "tools": [
+    {
+      "name": "list_deleted",
+      "title": "List deleted messages",
+      "description": "Lists messages that were deleted in a channel while the client was open, newest first, with their earlier versions.",
+      "class": "read",
+      "input": {
+        "type": "object",
+        "required": [
+          "channel_id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "description": "ID of the channel"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "description": "50 by default"
+          }
+        }
+      },
+      "references": [
+        {
+          "argument": "channel_id",
+          "kind": "channel"
+        }
+      ],
+      "frontend": true
+    },
+    {
+      "name": "list_edited",
+      "title": "List edited messages",
+      "description": "Lists messages that were edited in a channel while the client was open, with every earlier version and its time.",
+      "class": "read",
+      "input": {
+        "type": "object",
+        "required": [
+          "channel_id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "description": "ID of the channel"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "description": "50 by default"
+          }
+        }
+      },
+      "references": [
+        {
+          "argument": "channel_id",
+          "kind": "channel"
+        }
+      ],
+      "frontend": true
+    }
+  ],
+  "frontend": "dist/index.js",
+  "styles": [
+    "dist/index.css"
+  ]
+}

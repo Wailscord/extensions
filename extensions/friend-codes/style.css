@@ -1,0 +1,46 @@
+.friend-codes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 30px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.friend-codes-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.friend-codes-header > :first-child {
+  flex: 1 1 200px;
+}
+
+.friend-codes ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.friend-codes-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--background-mod-subtle);
+}
+
+.friend-codes-row > :first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.phone .friend-codes {
+  padding-inline: 16px;
+}

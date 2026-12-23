@@ -1,0 +1,75 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "more-gif-providers",
+  "name": "MoreGifProviders",
+  "version": "1.0.0",
+  "description": "Searches Tenor and GIPHY in the GIF picker too, not only Klipy. Choose the providers beside the search field.",
+  "author": "Wailscord",
+  "permissions": [
+    "discord.read",
+    "network"
+  ],
+  "settings": [
+    {
+      "key": "klipy",
+      "label": "Klipy",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "tenor",
+      "label": "Tenor",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "giphy",
+      "label": "GIPHY",
+      "type": "bool",
+      "default": true
+    }
+  ],
+  "tools": [
+    {
+      "name": "search",
+      "title": "Search GIFs",
+      "description": "Searches one GIF provider and returns links. A url sent as a message shows the GIF.",
+      "class": "read",
+      "frontend": true,
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "What to search for"
+          },
+          "provider": {
+            "type": "string",
+            "description": "Where to search",
+            "enum": [
+              "klipy",
+              "tenor",
+              "giphy"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "10 if left out"
+          }
+        },
+        "required": [
+          "query",
+          "provider"
+        ]
+      }
+    }
+  ],
+  "frontend": "dist/index.js",
+  "styles": [
+    "dist/index.css"
+  ]
+}

@@ -1,0 +1,21 @@
+.relationship-notifier-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.relationship-notifier-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.relationship-notifier-list li {
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--background-mod-subtle);
+}

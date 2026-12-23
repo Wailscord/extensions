@@ -1,0 +1,10 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "better-time-mention",
+  "name": "BetterTimeMention",
+  "version": "1.0.0",
+  "description": "Lets @time take durations like 24m or 2 hours and zoned times like UTC 02:45, 0300 GMT+2 or Europe/Berlin 15:00.",
+  "author": "Wailscord",
+  "frontend": "dist/index.js"
+}

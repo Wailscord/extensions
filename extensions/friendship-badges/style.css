@@ -1,0 +1,16 @@
+.friendship-badges-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  font-size: 15px;
+  line-height: 1;
+  cursor: default;
+}
+
+.friendship-badges-friend {
+  display: inline-flex;
+  margin-inline-start: 4px;
+  color: var(--text-muted);
+  vertical-align: middle;
+}

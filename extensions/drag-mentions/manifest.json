@@ -1,0 +1,90 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "drag-mentions",
+  "name": "DragMentions",
+  "version": "1.0.0",
+  "description": "Drop users, channels, or servers into chat to insert mentions or invites. It asks before it creates an invite.",
+  "author": "Wailscord",
+  "platforms": [
+    "macos",
+    "windows",
+    "linux"
+  ],
+  "permissions": [
+    "discord.read",
+    "discord.write",
+    "storage"
+  ],
+  "settings": [
+    {
+      "key": "user",
+      "label": "Dropped users",
+      "type": "select",
+      "default": "mention",
+      "options": [
+        {
+          "value": "mention",
+          "label": "Mention"
+        },
+        {
+          "value": "id",
+          "label": "User ID"
+        }
+      ]
+    },
+    {
+      "key": "channel",
+      "label": "Dropped channels",
+      "type": "select",
+      "default": "mention",
+      "options": [
+        {
+          "value": "mention",
+          "label": "Mention"
+        },
+        {
+          "value": "link",
+          "label": "Link"
+        }
+      ]
+    },
+    {
+      "key": "expires",
+      "label": "New invites expire after",
+      "type": "select",
+      "default": "604800",
+      "options": [
+        {
+          "value": "1800",
+          "label": "30 minutes"
+        },
+        {
+          "value": "3600",
+          "label": "1 hour"
+        },
+        {
+          "value": "21600",
+          "label": "6 hours"
+        },
+        {
+          "value": "43200",
+          "label": "12 hours"
+        },
+        {
+          "value": "86400",
+          "label": "1 day"
+        },
+        {
+          "value": "604800",
+          "label": "7 days"
+        },
+        {
+          "value": "0",
+          "label": "Never"
+        }
+      ]
+    }
+  ],
+  "frontend": "dist/index.js"
+}

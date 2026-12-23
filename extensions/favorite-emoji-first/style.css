@@ -1,0 +1,63 @@
+.favorite-emoji-first-page,
+.favorite-emoji-first-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.favorite-emoji-first-page {
+  gap: 32px;
+}
+
+.favorite-emoji-first-form > button {
+  align-self: flex-start;
+}
+
+.favorite-emoji-first-picture {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.favorite-emoji-first-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.favorite-emoji-first-choices button {
+  display: flex;
+  padding: 8px;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+}
+
+.favorite-emoji-first-choices button:hover {
+  background: var(--interactive-background-hover);
+}
+
+.favorite-emoji-first-choices button[aria-pressed="true"] {
+  background: var(--interactive-background-selected);
+}
+
+.favorite-emoji-first-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.favorite-emoji-first-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.favorite-emoji-first-text {
+  flex: 1;
+  min-width: 0;
+}

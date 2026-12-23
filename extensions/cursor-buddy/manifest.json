@@ -1,0 +1,124 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "cursor-buddy",
+  "name": "CursorBuddy",
+  "version": "1.0.0",
+  "description": "Adds a small companion that follows your cursor. Choose a cat or another sprite, any emoji, a sticker or your own picture.",
+  "author": "Wailscord",
+  "permissions": [
+    "storage"
+  ],
+  "tools": [
+    {
+      "name": "get_buddy",
+      "title": "Get cursor buddy",
+      "description": "Returns how the companion at the user's cursor looks and which sprites, movements and animations exist.",
+      "class": "read",
+      "frontend": true
+    },
+    {
+      "name": "set_buddy",
+      "title": "Change cursor buddy",
+      "description": "Shows the companion at the user's cursor and changes how it looks and moves. Only the user sees it. Give at most one of sprite, emoji, emoji_id, sticker_id and picture_url, and leave out what should stay.",
+      "class": "write",
+      "frontend": true,
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "sprite": {
+            "type": "string",
+            "description": "Built-in sprite",
+            "enum": [
+              "neko",
+              "ghost",
+              "slime",
+              "bee"
+            ]
+          },
+          "emoji": {
+            "type": "string",
+            "description": "A normal emoji or up to 16 characters of text"
+          },
+          "emoji_id": {
+            "type": "string",
+            "description": "ID of a server's emoji"
+          },
+          "sticker_id": {
+            "type": "string",
+            "description": "ID of a server's sticker that is a picture, not a Lottie animation"
+          },
+          "picture_url": {
+            "type": "string",
+            "description": "Address of a picture or GIF"
+          },
+          "frames": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 64,
+            "description": "Frames side by side, if the picture is a sprite sheet"
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 16,
+            "maximum": 160,
+            "description": "Pixels"
+          },
+          "speed": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 40,
+            "description": "How fast it follows"
+          },
+          "distance": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 200,
+            "description": "Pixels it keeps from the cursor"
+          },
+          "motion": {
+            "type": "string",
+            "description": "follow walks after the cursor, stick stays beside it, corner sits in the corner",
+            "enum": [
+              "follow",
+              "stick",
+              "corner"
+            ]
+          },
+          "animation": {
+            "type": "string",
+            "description": "Extra animation",
+            "enum": [
+              "none",
+              "bob",
+              "wiggle",
+              "spin"
+            ]
+          }
+        }
+      },
+      "references": [
+        {
+          "argument": "emoji_id",
+          "kind": "emoji"
+        },
+        {
+          "argument": "sticker_id",
+          "kind": "sticker"
+        }
+      ]
+    },
+    {
+      "name": "hide_buddy",
+      "title": "Hide cursor buddy",
+      "description": "Hides the companion at the user's cursor.",
+      "class": "write",
+      "frontend": true
+    }
+  ],
+  "frontend": "dist/index.js",
+  "styles": [
+    "dist/index.css"
+  ]
+}

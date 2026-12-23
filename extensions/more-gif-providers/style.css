@@ -1,0 +1,18 @@
+.more-gif-providers-button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--interactive-text-default);
+  cursor: pointer;
+}
+
+.more-gif-providers-button:is(:hover, [aria-expanded="true"]) {
+  background: var(--interactive-background-hover);
+  color: var(--interactive-text-hover);
+}

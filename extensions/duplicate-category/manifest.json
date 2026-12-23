@@ -1,0 +1,56 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "duplicate-category",
+  "name": "DuplicateCategory",
+  "version": "1.0.0",
+  "description": "Duplicates a category with its permissions and all of its channels. Wailscord itself can only duplicate the category.",
+  "author": "Wailscord",
+  "permissions": [
+    "discord.read",
+    "discord.write"
+  ],
+  "tools": [
+    {
+      "name": "duplicate_category",
+      "title": "Duplicate category",
+      "description": "Creates a copy of a category with the same permissions, without its channels.",
+      "class": "write",
+      "input": {
+        "type": "object",
+        "required": [
+          "category_id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "category_id": {
+            "type": "string",
+            "description": "ID of the category"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the copy, by default the same",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "permissions": {
+            "type": "boolean",
+            "description": "Copy the permissions, true by default"
+          }
+        }
+      },
+      "references": [
+        {
+          "argument": "category_id",
+          "kind": "channel",
+          "access": "manage"
+        }
+      ],
+      "frontend": true
+    }
+  ],
+  "frontend": "dist/index.js",
+  "styles": [
+    "dist/index.css"
+  ]
+}

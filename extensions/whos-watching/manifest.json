@@ -1,0 +1,22 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "whos-watching",
+  "name": "WhosWatching",
+  "version": "1.0.0",
+  "description": "Shows who watches your stream, below the stream controls over your account.",
+  "author": "Wailscord",
+  "tools": [
+    {
+      "name": "list_viewers",
+      "title": "List stream viewers",
+      "description": "Lists who watches the user's own stream right now.",
+      "class": "read",
+      "frontend": true
+    }
+  ],
+  "frontend": "dist/index.js",
+  "styles": [
+    "dist/index.css"
+  ]
+}

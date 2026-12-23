@@ -1,0 +1,59 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "read-all-notifications-button",
+  "name": "ReadAllNotificationsButton",
+  "version": "1.0.0",
+  "description": "Adds a button to the server list that marks everything in your servers as read, and your DMs too if you want.",
+  "author": "Wailscord",
+  "permissions": [
+    "discord.write"
+  ],
+  "settings": [
+    {
+      "key": "servers",
+      "label": "Servers",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "dms",
+      "label": "DMs and groups",
+      "type": "bool",
+      "default": false
+    }
+  ],
+  "tools": [
+    {
+      "name": "read_server",
+      "title": "Mark server as read",
+      "description": "Marks every channel of a server as read. Returns how many had something unread.",
+      "class": "write",
+      "input": {
+        "type": "object",
+        "required": [
+          "guild_id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "guild_id": {
+            "type": "string",
+            "description": "ID of the server"
+          }
+        }
+      },
+      "references": [
+        {
+          "argument": "guild_id",
+          "kind": "guild",
+          "access": "write"
+        }
+      ],
+      "frontend": true
+    }
+  ],
+  "frontend": "dist/index.js",
+  "styles": [
+    "dist/index.css"
+  ]
+}

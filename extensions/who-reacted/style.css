@@ -1,0 +1,35 @@
+.who-reacted {
+  display: flex;
+  align-items: center;
+  margin-inline-start: 6px;
+}
+
+.who-reacted:empty {
+  margin: 0;
+}
+
+.who-reacted img,
+.who-reacted i {
+  flex: none;
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--background-mod-normal);
+  object-fit: cover;
+}
+
+.who-reacted > :not(:first-child):not(.who-reacted-more) {
+  margin-inline-start: -4px;
+}
+
+.who-reacted-more {
+  margin-inline-start: 4px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.phone .who-reacted {
+  pointer-events: none;
+}

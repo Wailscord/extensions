@@ -1,0 +1,10 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "disable-call-idle",
+  "name": "DisableCallIdle",
+  "version": "1.0.0",
+  "description": "Keeps you in a DM call when you are alone in it. Discord normally hangs up after 3 minutes.",
+  "author": "Wailscord",
+  "frontend": "dist/index.js"
+}

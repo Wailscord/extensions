@@ -1,0 +1,74 @@
+.drag-favourite-emotes-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  cursor: grabbing;
+  pointer-events: none;
+}
+
+.drag-favourite-emotes-layer img {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  opacity: 0.8;
+  transform: translate(-50%, -50%);
+}
+
+.drag-favourite-emotes-marker {
+  position: absolute;
+  width: 4px;
+  border-radius: 2px;
+  background: var(--brand-500);
+  transform: translateX(-50%);
+}
+
+.drag-favourite-emotes-arrange {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.drag-favourite-emotes-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 40px;
+}
+
+.drag-favourite-emotes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+  gap: 4px;
+}
+
+.drag-favourite-emotes-emoji {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+}
+
+.drag-favourite-emotes-emoji:hover {
+  background: var(--interactive-background-hover);
+}
+
+.drag-favourite-emotes-emoji[aria-pressed="true"] {
+  border-color: var(--brand-500);
+  background: var(--interactive-background-selected);
+}
+
+.drag-favourite-emotes-emoji img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "server-emoji-dumper",
+  "name": "ServerEmojiDumper",
+  "version": "1.0.0",
+  "description": "Downloads all emoji and stickers of a server as one ZIP file. Right-click the server to start.",
+  "author": "Wailscord",
+  "tools": [
+    {
+      "name": "list",
+      "title": "List server emoji and stickers",
+      "description": "Lists the emoji and stickers of a server with links to their files.",
+      "class": "read",
+      "frontend": true,
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "guild_id": {
+            "type": "string",
+            "description": "Server ID"
+          }
+        },
+        "required": [
+          "guild_id"
+        ]
+      },
+      "references": [
+        {
+          "argument": "guild_id",
+          "kind": "guild",
+          "access": "read"
+        }
+      ]
+    }
+  ],
+  "frontend": "dist/index.js",
+  "styles": [
+    "dist/index.css"
+  ]
+}

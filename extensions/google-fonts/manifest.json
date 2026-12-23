@@ -1,0 +1,77 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "google-fonts",
+  "name": "GoogleFonts",
+  "version": "1.0.0",
+  "description": "Uses any font from Google Fonts for the client.",
+  "author": "Wailscord",
+  "permissions": [
+    "network",
+    "storage"
+  ],
+  "tools": [
+    {
+      "name": "search_fonts",
+      "title": "Search fonts",
+      "description": "Finds fonts on Google Fonts by name, the most popular first.",
+      "class": "read",
+      "frontend": true,
+      "input": {
+        "type": "object",
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Part of the name. An empty text lists the most popular fonts."
+          }
+        }
+      }
+    },
+    {
+      "name": "get_font",
+      "title": "Get font",
+      "description": "Returns the font the user's client uses, or null for the standard one.",
+      "class": "read",
+      "frontend": true
+    },
+    {
+      "name": "set_font",
+      "title": "Set font",
+      "description": "Changes the font of the user's client.",
+      "class": "write",
+      "frontend": true,
+      "input": {
+        "type": "object",
+        "required": [
+          "family"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "family": {
+            "type": "string",
+            "description": "Exact name on Google Fonts"
+          },
+          "code": {
+            "type": "boolean",
+            "description": "Whether code uses the font too"
+          }
+        }
+      }
+    },
+    {
+      "name": "reset_font",
+      "title": "Reset font",
+      "description": "Goes back to the standard font.",
+      "class": "write",
+      "frontend": true
+    }
+  ],
+  "frontend": "dist/index.js",
+  "styles": [
+    "dist/index.css"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "disable-cameras",
+  "name": "DisableCameras",
+  "version": "1.0.0",
+  "description": "Hides everyone's camera in calls until you turn it on. Streams still show.",
+  "author": "Wailscord",
+  "frontend": "dist/index.js"
+}

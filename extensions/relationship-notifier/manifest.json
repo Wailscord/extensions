@@ -1,0 +1,86 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "relationship-notifier",
+  "name": "RelationshipNotifier",
+  "version": "1.0.0",
+  "description": "Tells you when a friend, group chat or server removes you, or when you lose a role. It also finds what happened while Wailscord was closed.",
+  "author": "Wailscord",
+  "permissions": [
+    "discord.read",
+    "storage"
+  ],
+  "settings": [
+    {
+      "key": "friend",
+      "label": "Friends",
+      "type": "bool",
+      "default": true,
+      "description": "Tells you when a friend removes you."
+    },
+    {
+      "key": "request",
+      "label": "Friend requests",
+      "type": "bool",
+      "default": true,
+      "description": "Tells you when someone withdraws a friend request."
+    },
+    {
+      "key": "server",
+      "label": "Servers",
+      "type": "bool",
+      "default": true,
+      "description": "Tells you when a server removes you."
+    },
+    {
+      "key": "group",
+      "label": "Groups",
+      "type": "bool",
+      "default": true,
+      "description": "Tells you when a group removes you."
+    },
+    {
+      "key": "role",
+      "label": "Roles",
+      "type": "bool",
+      "default": true,
+      "description": "Tells you when you lose a role."
+    },
+    {
+      "key": "offline",
+      "label": "While Wailscord was closed",
+      "type": "bool",
+      "default": true,
+      "description": "Compares everything with the last start and tells you what is gone."
+    }
+  ],
+  "tools": [
+    {
+      "name": "list_removals",
+      "title": "List lost relationships",
+      "description": "Lists friends, friend requests, groups and servers the user lost, newest first. With guild_id it lists the roles the user lost in that server instead.",
+      "class": "read",
+      "frontend": true,
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "guild_id": {
+            "type": "string",
+            "description": "ID of a server"
+          }
+        }
+      },
+      "references": [
+        {
+          "argument": "guild_id",
+          "kind": "guild"
+        }
+      ]
+    }
+  ],
+  "frontend": "dist/index.js",
+  "styles": [
+    "dist/index.css"
+  ]
+}

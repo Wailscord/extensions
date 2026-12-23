@@ -1,0 +1,53 @@
+.google-fonts {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.google-fonts-current {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 32px;
+}
+
+.google-fonts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+}
+
+.google-fonts-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--background-mod-subtle);
+  color: var(--text-default);
+  text-align: start;
+  cursor: pointer;
+}
+
+.google-fonts-card:hover {
+  background: var(--background-mod-normal);
+}
+
+.google-fonts-card[aria-pressed="true"] {
+  border-color: var(--brand-500);
+}
+
+.google-fonts-name {
+  overflow: hidden;
+  font-size: 20px;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.google-fonts-sample {
+  font-size: 14px;
+  line-height: 1.4;
+}

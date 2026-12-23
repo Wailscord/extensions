@@ -1,0 +1,49 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "visual-audio-player",
+  "name": "VisualAudioPlayer",
+  "version": "1.0.0",
+  "description": "Shows the sound of audio files as moving bars and a wave while they play.",
+  "author": "Wailscord",
+  "settings": [
+    {
+      "key": "bars",
+      "label": "Show bars",
+      "type": "bool",
+      "default": true,
+      "description": "Low sounds are on the left and high ones on the right."
+    },
+    {
+      "key": "wave",
+      "label": "Show wave",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "barColor",
+      "label": "Color of the bars",
+      "type": "string",
+      "default": "#5865f2",
+      "description": "A color code such as #5865f2."
+    },
+    {
+      "key": "waveColor",
+      "label": "Color of the wave",
+      "type": "string",
+      "default": "#ffffff",
+      "description": "A color code such as #ffffff."
+    },
+    {
+      "key": "gradient",
+      "label": "Color gradient",
+      "type": "bool",
+      "default": true,
+      "description": "The colors get lighter towards the right."
+    }
+  ],
+  "frontend": "dist/index.js",
+  "styles": [
+    "dist/index.css"
+  ]
+}

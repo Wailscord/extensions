@@ -1,0 +1,175 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "edit-attachments",
+  "name": "EditAttachments",
+  "version": "1.0.0",
+  "description": "Adds files to a message while you edit it. AI agents can also list, add, change and remove the files of your messages.",
+  "author": "Wailscord",
+  "permissions": [
+    "discord.read",
+    "discord.write"
+  ],
+  "tools": [
+    {
+      "name": "list",
+      "title": "List attachments",
+      "description": "Lists the files of a message with their name, type, size and description.",
+      "class": "read",
+      "input": {
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "message": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "string"
+            },
+            "description": "Channel ID and message ID, in this order"
+          }
+        }
+      },
+      "references": [
+        {
+          "argument": "message",
+          "kind": "message",
+          "access": "read"
+        }
+      ],
+      "frontend": true
+    },
+    {
+      "name": "add",
+      "title": "Add attachment",
+      "description": "Adds a file to a message the user wrote. Give its content as text or base64.",
+      "class": "write",
+      "input": {
+        "type": "object",
+        "required": [
+          "message",
+          "filename"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "message": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "string"
+            },
+            "description": "Channel ID and message ID, in this order"
+          },
+          "filename": {
+            "type": "string",
+            "description": "Name of the file with its extension"
+          },
+          "text": {
+            "type": "string",
+            "description": "Content of a text file"
+          },
+          "base64": {
+            "type": "string",
+            "description": "Content of any file as base64"
+          },
+          "description": {
+            "type": "string",
+            "description": "Alt text for a picture or video"
+          },
+          "spoiler": {
+            "type": "boolean",
+            "description": "Hide the file until someone clicks it"
+          }
+        }
+      },
+      "references": [
+        {
+          "argument": "message",
+          "kind": "message",
+          "access": "write"
+        }
+      ],
+      "frontend": true
+    },
+    {
+      "name": "change",
+      "title": "Change attachment",
+      "description": "Changes the alt text or spoiler of a file on a message the user wrote.",
+      "class": "write",
+      "input": {
+        "type": "object",
+        "required": [
+          "attachment"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "attachment": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "string"
+            },
+            "description": "Channel ID, message ID and attachment ID, in this order"
+          },
+          "description": {
+            "type": "string",
+            "description": "New alt text"
+          },
+          "spoiler": {
+            "type": "boolean"
+          }
+        }
+      },
+      "references": [
+        {
+          "argument": "attachment",
+          "kind": "attachment",
+          "access": "write"
+        }
+      ],
+      "frontend": true
+    },
+    {
+      "name": "remove",
+      "title": "Remove attachment",
+      "description": "Removes a file from a message the user wrote. This can't be undone.",
+      "class": "destructive",
+      "input": {
+        "type": "object",
+        "required": [
+          "attachment"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "attachment": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "string"
+            },
+            "description": "Channel ID, message ID and attachment ID, in this order"
+          }
+        }
+      },
+      "references": [
+        {
+          "argument": "attachment",
+          "kind": "attachment",
+          "access": "write"
+        }
+      ],
+      "frontend": true
+    }
+  ],
+  "frontend": "dist/index.js",
+  "styles": [
+    "dist/index.css"
+  ]
+}

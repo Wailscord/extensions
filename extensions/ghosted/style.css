@@ -1,0 +1,14 @@
+.ghosted-ghost {
+  display: inline-flex;
+  color: var(--text-muted);
+  animation: ghosted-float 2.4s ease-in-out infinite alternate;
+}
+
+.reduce-motion .ghosted-ghost {
+  animation: none;
+}
+
+@keyframes ghosted-float {
+  from { translate: 0 1px; }
+  to { translate: 0 -2px; }
+}

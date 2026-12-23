@@ -1,0 +1,88 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "favorite-emoji-first",
+  "name": "FavoriteEmojiFirst",
+  "version": "1.0.0",
+  "description": "Puts your favorite emoji first in the emoji suggestions. You can also give an emoji other names.",
+  "author": "Wailscord",
+  "permissions": [
+    "storage"
+  ],
+  "settings": [
+    {
+      "key": "favorites",
+      "label": "Show favorites first",
+      "type": "bool",
+      "default": true
+    }
+  ],
+  "tools": [
+    {
+      "name": "list_aliases",
+      "title": "List emoji aliases",
+      "description": "Returns the user's own names for emoji.",
+      "frontend": true,
+      "class": "read",
+      "input": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "set_alias",
+      "title": "Set an emoji alias",
+      "description": "Gives an emoji another name, which the user can type as :alias:. Name the emoji with either emoji or emoji_id. An alias that exists already gets the new emoji.",
+      "frontend": true,
+      "class": "write",
+      "input": {
+        "type": "object",
+        "required": [
+          "alias"
+        ],
+        "properties": {
+          "alias": {
+            "type": "string",
+            "description": "2 to 32 letters, digits or underscores"
+          },
+          "emoji": {
+            "type": "string",
+            "description": "A standard emoji, as its character or its name such as thumbsup"
+          },
+          "emoji_id": {
+            "type": "string",
+            "description": "The ID of a custom emoji"
+          }
+        }
+      },
+      "references": [
+        {
+          "argument": "emoji_id",
+          "kind": "emoji"
+        }
+      ]
+    },
+    {
+      "name": "remove_alias",
+      "title": "Remove an emoji alias",
+      "description": "Removes one of the user's own names for emoji. The emoji itself stays.",
+      "frontend": true,
+      "class": "write",
+      "input": {
+        "type": "object",
+        "required": [
+          "alias"
+        ],
+        "properties": {
+          "alias": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ],
+  "frontend": "dist/index.js",
+  "styles": [
+    "dist/index.css"
+  ]
+}

@@ -1,0 +1,37 @@
+.channel-badges {
+  display: inline-flex;
+  flex: 0 10 auto;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden;
+  margin-inline-start: 6px;
+}
+
+.channel-badges-badge {
+  flex: none;
+  padding: 1px 5px;
+  border-radius: 6px;
+  background: var(--background-mod-normal);
+  color: var(--text-subtle);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 14px;
+}
+
+.channel-badges-voice,
+.channel-badges-stage {
+  background: rgb(35 165 90 / 20%);
+  color: var(--text-feedback-positive);
+}
+
+.channel-badges-announcement,
+.channel-badges-rules {
+  background: rgb(88 101 242 / 25%);
+  color: var(--text-brand);
+}
+
+.channel-badges-locked,
+.channel-badges-nsfw {
+  background: rgb(218 55 60 / 20%);
+  color: var(--text-feedback-critical);
+}

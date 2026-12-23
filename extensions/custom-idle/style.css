@@ -1,0 +1,16 @@
+.custom-idle-notice {
+  position: fixed;
+  inset: 8px 0 auto;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: calc(100vw - 32px);
+  margin: 0 auto;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--background-brand);
+  color: var(--white-500);
+  box-shadow: var(--shadow-high);
+}

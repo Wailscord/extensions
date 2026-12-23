@@ -1,0 +1,31 @@
+.pinnable-dms-page {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.pinnable-dms-page ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pinnable-dms-page li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--background-mod-subtle);
+}
+
+.pinnable-dms-page li > :first-child {
+  flex: 1 1 160px;
+  min-width: 0;
+}

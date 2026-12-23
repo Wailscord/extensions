@@ -1,0 +1,67 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "more-typing-indicators",
+  "name": "MoreTypingIndicators",
+  "version": "1.0.0",
+  "description": "Shows in the channel list where someone is typing. The home button turns into a typing indicator while someone types in one of your DMs.",
+  "author": "Wailscord",
+  "settings": [
+    {
+      "key": "home",
+      "label": "Home button",
+      "type": "bool",
+      "default": true,
+      "description": "Shows the indicator on the home button while someone types in a DM."
+    },
+    {
+      "key": "channels",
+      "label": "Channels in servers",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "dms",
+      "label": "DM list",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "style",
+      "label": "Style",
+      "type": "select",
+      "options": [
+        {
+          "value": "both",
+          "label": "Pictures and dots"
+        },
+        {
+          "value": "dots",
+          "label": "Dots"
+        },
+        {
+          "value": "avatars",
+          "label": "Pictures"
+        }
+      ],
+      "default": "both"
+    },
+    {
+      "key": "current",
+      "label": "Open channel",
+      "type": "bool",
+      "default": true,
+      "description": "Shows it for the channel you are reading too."
+    },
+    {
+      "key": "muted",
+      "label": "Muted channels",
+      "type": "bool",
+      "default": false
+    }
+  ],
+  "frontend": "dist/index.js",
+  "styles": [
+    "dist/index.css"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "at-someone",
+  "name": "AtSomeone",
+  "version": "1.0.0",
+  "description": "Adds @someone, which can be used to mention a random person. Wailscord picks the person when you send the message.",
+  "author": "Wailscord",
+  "tools": [
+    {
+      "name": "random_member",
+      "title": "Pick a random member",
+      "description": "Picks a random person who can see a channel. It never picks a bot or the user. In a big server it only picks from the members that the client knows.",
+      "frontend": true,
+      "class": "read",
+      "input": {
+        "type": "object",
+        "required": [
+          "channel_id"
+        ],
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "description": "Channel ID"
+          }
+        }
+      },
+      "references": [
+        {
+          "argument": "channel_id",
+          "kind": "channel"
+        }
+      ]
+    }
+  ],
+  "frontend": "dist/index.js"
+}

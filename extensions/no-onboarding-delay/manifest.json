@@ -1,0 +1,10 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "no-onboarding-delay",
+  "name": "NoOnboardingDelay",
+  "version": "1.0.0",
+  "description": "Skips the 3 second welcome picture before the questions of a new server.",
+  "author": "Wailscord",
+  "frontend": "dist/index.js"
+}

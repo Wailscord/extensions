@@ -1,0 +1,27 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "better-typing-indicators",
+  "name": "BetterTypingIndicators",
+  "version": "1.0.0",
+  "description": "Shows pictures and role colors of the people in the typing indicator, and names people even when many are typing.",
+  "author": "Wailscord",
+  "settings": [
+    {
+      "key": "avatars",
+      "label": "Pictures",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "colors",
+      "label": "Role colors",
+      "type": "bool",
+      "default": true
+    }
+  ],
+  "frontend": "dist/index.js",
+  "styles": [
+    "dist/index.css"
+  ]
+}

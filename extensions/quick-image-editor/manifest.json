@@ -1,0 +1,181 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "quick-image-editor",
+  "name": "QuickImageEditor",
+  "version": "1.0.0",
+  "description": "Turns a picture into a headpat GIF or gives it a speech bubble before you send it.",
+  "author": "Wailscord",
+  "permissions": [
+    "discord.read",
+    "discord.write"
+  ],
+  "tools": [
+    {
+      "name": "send_petpet",
+      "title": "Send headpat GIF",
+      "description": "Makes a GIF of a hand that pats a user's avatar or a picture, and sends it to a channel. Give either user_id or attachment.",
+      "class": "write",
+      "input": {
+        "type": "object",
+        "required": [
+          "channel_id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "description": "ID of the channel to send it to"
+          },
+          "user_id": {
+            "type": "string",
+            "description": "ID of the user whose avatar to use"
+          },
+          "attachment": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "string"
+            },
+            "description": "Channel ID, message ID and attachment ID of the picture to use, in this order"
+          },
+          "speed": {
+            "type": "number",
+            "minimum": 5,
+            "maximum": 50,
+            "description": "Pictures per second, 16 by default"
+          },
+          "size": {
+            "type": "number",
+            "minimum": 48,
+            "maximum": 512,
+            "description": "Width and height in pixels, 128 by default"
+          },
+          "scale": {
+            "type": "number",
+            "minimum": 50,
+            "maximum": 150,
+            "description": "Size of the patted picture in percent, 100 by default"
+          },
+          "x": {
+            "type": "number",
+            "minimum": -50,
+            "maximum": 50,
+            "description": "Moves the picture right, in percent of the GIF"
+          },
+          "y": {
+            "type": "number",
+            "minimum": -50,
+            "maximum": 50,
+            "description": "Moves the picture down, in percent of the GIF"
+          },
+          "text": {
+            "type": "string",
+            "description": "Message to send with it"
+          }
+        }
+      },
+      "references": [
+        {
+          "argument": "channel_id",
+          "kind": "channel",
+          "access": "write"
+        },
+        {
+          "argument": "user_id",
+          "kind": "user"
+        },
+        {
+          "argument": "attachment",
+          "kind": "attachment"
+        }
+      ],
+      "frontend": true
+    },
+    {
+      "name": "send_speech_bubble",
+      "title": "Send speech bubble",
+      "description": "Cuts a speech bubble into a user's avatar or a picture, so that it seems to say the message above or below it, and sends it to a channel. Give either user_id or attachment.",
+      "class": "write",
+      "input": {
+        "type": "object",
+        "required": [
+          "channel_id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "description": "ID of the channel to send it to"
+          },
+          "user_id": {
+            "type": "string",
+            "description": "ID of the user whose avatar to use"
+          },
+          "attachment": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "string"
+            },
+            "description": "Channel ID, message ID and attachment ID of the picture to use, in this order"
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "above",
+              "below"
+            ],
+            "description": "Where the bubble is, above by default"
+          },
+          "tail": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Where the bubble points to, in percent from the left, 35 by default"
+          },
+          "height": {
+            "type": "number",
+            "minimum": 10,
+            "maximum": 60,
+            "description": "Height of the bubble in percent of the picture, 25 by default"
+          },
+          "fill": {
+            "type": "string",
+            "enum": [
+              "transparent",
+              "discord"
+            ],
+            "description": "Transparent by default. With discord the bubble has the color of the user's chat."
+          },
+          "text": {
+            "type": "string",
+            "description": "Message to send with it"
+          }
+        }
+      },
+      "references": [
+        {
+          "argument": "channel_id",
+          "kind": "channel",
+          "access": "write"
+        },
+        {
+          "argument": "user_id",
+          "kind": "user"
+        },
+        {
+          "argument": "attachment",
+          "kind": "attachment"
+        }
+      ],
+      "frontend": true
+    }
+  ],
+  "frontend": "dist/index.js",
+  "styles": [
+    "dist/index.css"
+  ]
+}

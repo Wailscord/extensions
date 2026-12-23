@@ -1,0 +1,116 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "better-quests",
+  "name": "BetterQuests",
+  "version": "1.0.0",
+  "description": "Sorts and filters the Quests page, tells you about new quests, and hides the parts of quests that annoy you, or quests as a whole.",
+  "author": "Wailscord",
+  "permissions": [
+    "discord.read",
+    "storage"
+  ],
+  "settings": [
+    {
+      "key": "hide_all",
+      "label": "Remove quests everywhere",
+      "type": "bool",
+      "default": false,
+      "description": "Hides the Quests page, the promoted quest, quests in messages and the profile badge."
+    },
+    {
+      "key": "hide_bar",
+      "label": "Hide the promoted quest above your account",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "hide_tab",
+      "label": "Hide Quests above the DM list",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "hide_embeds",
+      "label": "Hide quests in messages",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "hide_badge",
+      "label": "Hide the quest badge in profiles",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "sort",
+      "label": "Order on the Quests page",
+      "type": "select",
+      "options": [
+        {
+          "value": "ending",
+          "label": "What you can claim or started, then what ends soon"
+        },
+        {
+          "value": "newest",
+          "label": "What you can claim or started, then the newest"
+        },
+        {
+          "value": "discord",
+          "label": "As Discord suggests"
+        }
+      ],
+      "default": "ending"
+    },
+    {
+      "key": "reward",
+      "label": "Rewards",
+      "description": "Quests you started always show.",
+      "type": "select",
+      "options": [
+        {
+          "value": "all",
+          "label": "All"
+        },
+        {
+          "value": "orbs",
+          "label": "Orbs"
+        },
+        {
+          "value": "collectible",
+          "label": "Avatar decorations and other collectibles"
+        }
+      ],
+      "default": "all"
+    },
+    {
+      "key": "hide_claimed",
+      "label": "Hide claimed quests",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "hide_expired",
+      "label": "Hide expired quests",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "notify",
+      "label": "Tell me about new quests",
+      "type": "bool",
+      "default": false,
+      "description": "Looks once an hour."
+    }
+  ],
+  "tools": [
+    {
+      "name": "list_quests",
+      "title": "List quests",
+      "description": "Lists the user's quests with their state, end and rewards. What can be claimed comes first.",
+      "class": "read",
+      "frontend": true
+    }
+  ],
+  "frontend": "dist/index.js"
+}

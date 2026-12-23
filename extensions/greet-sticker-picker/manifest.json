@@ -1,0 +1,13 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "greet-sticker-picker",
+  "name": "GreetStickerPicker",
+  "version": "1.0.0",
+  "description": "Lets you choose the sticker for \"Wave to say hi!\". Right-click the button to see all of them.",
+  "author": "Wailscord",
+  "permissions": [
+    "discord.write"
+  ],
+  "frontend": "dist/index.js"
+}

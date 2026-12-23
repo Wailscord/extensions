@@ -1,0 +1,16 @@
+.better-typing-indicators-person {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  vertical-align: bottom;
+  cursor: pointer;
+}
+
+.better-typing-indicators-person:hover {
+  text-decoration: underline;
+}

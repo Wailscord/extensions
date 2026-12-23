@@ -1,0 +1,93 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "channel-badges",
+  "name": "ChannelBadges",
+  "version": "1.0.0",
+  "description": "Adds a small badge with the type to each channel in a server, such as Text, Voice, Forum or Rules.",
+  "author": "Wailscord",
+  "settings": [
+    {
+      "key": "single",
+      "label": "Only one badge per channel",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "text",
+      "label": "Text",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "voice",
+      "label": "Voice",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "category",
+      "label": "Categories",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "announcement",
+      "label": "Announcements",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "thread",
+      "label": "Threads",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "private",
+      "label": "Private threads",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "stage",
+      "label": "Stages",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "forum",
+      "label": "Forums",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "media",
+      "label": "Media",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "locked",
+      "label": "Locked",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "nsfw",
+      "label": "Age-restricted",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "rules",
+      "label": "Rules",
+      "type": "bool",
+      "default": true
+    }
+  ],
+  "frontend": "dist/index.js",
+  "styles": [
+    "dist/index.css"
+  ]
+}

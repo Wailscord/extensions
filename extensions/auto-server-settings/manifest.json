@@ -1,0 +1,176 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "auto-server-settings",
+  "name": "AutoServerSettings",
+  "version": "1.0.0",
+  "description": "Applies your own notification and privacy settings to each server you join. You can also apply them to a server from its menu.",
+  "author": "Wailscord",
+  "permissions": [
+    "discord.write"
+  ],
+  "settings": [
+    {
+      "key": "automatic",
+      "label": "Apply when joining a server",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "muted",
+      "label": "Mute the server",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "messages",
+      "label": "Notifications",
+      "type": "select",
+      "options": [
+        {
+          "value": "default",
+          "label": "As the server set it"
+        },
+        {
+          "value": "all",
+          "label": "All messages"
+        },
+        {
+          "value": "mentions",
+          "label": "Only mentions"
+        },
+        {
+          "value": "nothing",
+          "label": "Nothing"
+        }
+      ],
+      "default": "mentions"
+    },
+    {
+      "key": "suppress_everyone",
+      "label": "Ignore @everyone and @here",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "suppress_roles",
+      "label": "Ignore mentions of roles",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "mute_events",
+      "label": "Mute new events",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "mute_highlights",
+      "label": "Turn off highlights",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "mobile_push",
+      "label": "Push notifications on your phone",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "hide_muted",
+      "label": "Hide muted channels",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "allow_messages",
+      "label": "DMs from members",
+      "type": "select",
+      "options": [
+        {
+          "value": "keep",
+          "label": "As in your account settings"
+        },
+        {
+          "value": "allow",
+          "label": "Allow"
+        },
+        {
+          "value": "deny",
+          "label": "Don't allow"
+        }
+      ],
+      "default": "keep"
+    },
+    {
+      "key": "allow_requests",
+      "label": "Unfiltered message requests from members",
+      "type": "select",
+      "options": [
+        {
+          "value": "keep",
+          "label": "As in your account settings"
+        },
+        {
+          "value": "allow",
+          "label": "Allow"
+        },
+        {
+          "value": "deny",
+          "label": "Don't allow"
+        }
+      ],
+      "default": "keep"
+    },
+    {
+      "key": "allow_activity",
+      "label": "Members see your activity",
+      "type": "select",
+      "options": [
+        {
+          "value": "keep",
+          "label": "As in your account settings"
+        },
+        {
+          "value": "allow",
+          "label": "Allow"
+        },
+        {
+          "value": "deny",
+          "label": "Don't allow"
+        }
+      ],
+      "default": "keep"
+    }
+  ],
+  "tools": [
+    {
+      "name": "apply_settings",
+      "title": "Apply server settings",
+      "description": "Applies the notification and privacy settings the user chose for new servers to one server.",
+      "class": "write",
+      "input": {
+        "type": "object",
+        "required": [
+          "guild_id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "guild_id": {
+            "type": "string",
+            "description": "ID of the server"
+          }
+        }
+      },
+      "references": [
+        {
+          "argument": "guild_id",
+          "kind": "guild",
+          "access": "write"
+        }
+      ],
+      "frontend": true
+    }
+  ],
+  "frontend": "dist/index.js"
+}

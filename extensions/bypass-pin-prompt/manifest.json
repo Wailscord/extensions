@@ -1,0 +1,19 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "bypass-pin-prompt",
+  "name": "BypassPinPrompt",
+  "version": "1.0.0",
+  "description": "Pins messages right away, without asking you to confirm.",
+  "author": "Wailscord",
+  "settings": [
+    {
+      "key": "unpin",
+      "label": "Unpin without asking",
+      "type": "bool",
+      "default": true,
+      "description": "Also skips the question when you unpin a message."
+    }
+  ],
+  "frontend": "dist/index.js"
+}
