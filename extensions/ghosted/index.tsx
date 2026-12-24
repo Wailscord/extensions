@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { Tooltip, defineExtension, useData } from "@wailscord/api";
 import { Tracker } from "./tracker";
 import "./style.css";
@@ -18,6 +18,7 @@ export default defineExtension((ctx) => {
     useSyncExternalStore(tracker.subscribe, () => tracker.revision);
     settings.use();
     const unanswered = useData(() => tracker.isUnanswered(channel));
+    useEffect(() => tracker.watch(channel));
     return unanswered ? <Tooltip text="You haven't answered"><span className="ghosted-ghost" role="img" aria-label="Unanswered"><Ghost /></span></Tooltip> : null;
   });
 

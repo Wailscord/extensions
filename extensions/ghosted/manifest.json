@@ -3,7 +3,7 @@
   "api": 1,
   "id": "ghosted",
   "name": "Ghosted",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Shows a ghost next to DMs you haven't answered.",
   "author": "Wailscord",
   "permissions": [
@@ -26,11 +26,18 @@
       "description": "Shows the ghost for DMs from bots too."
     },
     {
+      "key": "showAfter",
+      "label": "Show after",
+      "description": "How long a message waits before the ghost appears, such as 30m, 2 hours or 1 day 6h. Leave it empty to show it at once.",
+      "type": "string",
+      "default": ""
+    },
+    {
       "key": "hours",
-      "label": "Hide after hours",
-      "description": "Hides the ghost when the message is older than this. 0 keeps it forever.",
-      "type": "number",
-      "default": 0
+      "label": "Hide after",
+      "description": "Hides the ghost when the message is older than this, such as 12h, 3 days or 2 weeks. Leave it empty to keep it forever.",
+      "type": "string",
+      "default": ""
     }
   ],
   "frontend": "dist/index.js",

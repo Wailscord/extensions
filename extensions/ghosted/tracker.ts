@@ -1,9 +1,11 @@
 import { timestampFromId, type Channel, type ExtensionContext, type Message } from "@wailscord/api";
-import { isUnanswered, type Conversation } from "./unanswered";
+import { readDuration } from "./duration";
+import { isUnanswered, nextChange, type Conversation, type Rules } from "./unanswered";
 
 const GROUP = 3;
 const LOADED = 20;
 const PAUSE = 1500;
+const LONGEST_TIMER = 2 ** 31 - 1;
 
 type Last = NonNullable<Conversation["lastMessage"]>;
 
@@ -41,13 +43,24 @@ export class Tracker {
   }
 
   isUnanswered(channel: Channel): boolean {
-    const { groups, bots, hours } = this.ctx.settings.get();
+    return isUnanswered(...this.conversation(channel));
+  }
+
+  watch(channel: Channel): () => void {
+    const wait = nextChange(...this.conversation(channel));
+    if (wait === undefined) return () => {};
+    const timer = setTimeout(() => this.changed(), Math.min(wait, LONGEST_TIMER));
+    return () => clearTimeout(timer);
+  }
+
+  private conversation(channel: Channel): [Conversation, Rules] {
+    const { groups, bots, showAfter, hours } = this.ctx.settings.get();
     const me = this.ctx.data.getCurrentUser()?.id ?? "";
     const known = this.last.get(channel.id), loaded = this.ctx.data.getMessages(channel.id).at(-1);
     const lastMessage = loaded && (!known || BigInt(loaded.id) >= BigInt(known.id)) ? this.shorten(loaded) : known;
-    return isUnanswered({ id: channel.id, group: channel.type === GROUP, lastMessage }, {
-      me, now: Date.now(), groups: groups !== false, bots: bots === true, hours: Number(hours) || 0, dismissed: this.dismissed,
-    });
+    return [{ id: channel.id, group: channel.type === GROUP, lastMessage }, {
+      me, now: Date.now(), groups: groups !== false, bots: bots === true, showAfter: readDuration(showAfter), hideAfter: readDuration(hours), dismissed: this.dismissed,
+    }];
   }
 
   async dismiss(channelId: string) {

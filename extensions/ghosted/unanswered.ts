@@ -9,12 +9,26 @@ export interface Rules {
   now: number;
   groups: boolean;
   bots: boolean;
-  hours: number;
+  showAfter: number;
+  hideAfter: number;
   dismissed: Record<string, string>;
 }
 
-export function isUnanswered({ id, group, lastMessage }: Conversation, { me, now, groups, bots, hours, dismissed }: Rules): boolean {
+function waitsForAnswer({ id, group, lastMessage }: Conversation, { me, groups, bots, dismissed }: Rules): boolean {
   if (!lastMessage || lastMessage.authorId === me || dismissed[id] === lastMessage.id) return false;
-  if (group && !groups || lastMessage.bot && !bots) return false;
-  return hours <= 0 || now - lastMessage.at <= hours * 3_600_000;
+  return (!group || groups) && (!lastMessage.bot || bots);
+}
+
+export function isUnanswered(conversation: Conversation, rules: Rules): boolean {
+  if (!conversation.lastMessage || !waitsForAnswer(conversation, rules)) return false;
+  const age = rules.now - conversation.lastMessage.at;
+  return age >= rules.showAfter && (rules.hideAfter <= 0 || age <= rules.hideAfter);
+}
+
+/** How long until the ghost appears or disappears by itself. */
+export function nextChange(conversation: Conversation, rules: Rules): number | undefined {
+  if (!conversation.lastMessage || !waitsForAnswer(conversation, rules)) return undefined;
+  const age = rules.now - conversation.lastMessage.at;
+  if (age < rules.showAfter) return rules.showAfter - age;
+  return rules.hideAfter > 0 && age <= rules.hideAfter ? rules.hideAfter - age + 1 : undefined;
 }
