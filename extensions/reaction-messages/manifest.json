@@ -1,0 +1,17 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "reaction-messages",
+  "name": "ReactionMessages",
+  "version": "1.0.0",
+  "description": "Writes a word below a message with letter emoji as reactions.",
+  "author": "Wailscord",
+  "permissions": [
+    "discord.read",
+    "discord.write"
+  ],
+  "frontend": "dist/index.js",
+  "styles": [
+    "dist/index.css"
+  ]
+}

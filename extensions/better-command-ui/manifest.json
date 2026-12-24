@@ -1,0 +1,10 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "better-command-ui",
+  "name": "BetterCommandUI",
+  "version": "1.0.0",
+  "description": "Opens a slash command while you type it, so it never goes out as a message by accident.",
+  "author": "Wailscord",
+  "frontend": "dist/index.js"
+}

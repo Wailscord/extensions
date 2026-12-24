@@ -19,6 +19,7 @@ The last column says how many tools an extension has for AI agents. They work wi
 | [ArchivePreviews](extensions/archive-previews) | Shows what's inside ZIP, RAR, 7z and other archives before you download them. | 2 |
 | [AtSomeone](extensions/at-someone) | Adds @someone, which mentions a random person. | 1 |
 | [AutoServerSettings](extensions/auto-server-settings) | Applies your notification and privacy settings to every server you join. | 1 |
+| [BetterCommandUI](extensions/better-command-ui) | Opens a slash command while you type it, so it never goes out as a message by accident. |  |
 | [BetterQuests](extensions/better-quests) | Sorts and filters quests, tells you about new ones and hides the parts that annoy you. | 1 |
 | [BetterTimeMention](extensions/better-time-mention) | Lets @time understand durations like 24m and time zones like UTC 02:45. |  |
 | [BetterTypingIndicators](extensions/better-typing-indicators) | Shows the pictures and role colors of the people who are typing. |  |
@@ -62,6 +63,7 @@ The last column says how many tools an extension has for AI agents. They work wi
 | [PinnedIcon](extensions/pinned-icon) | Shows a pin on pinned messages. |  |
 | [PlatformIndicators](extensions/platform-indicators) | Shows who is on their phone, even when they're idle or on Do Not Disturb. |  |
 | [QuickImageEditor](extensions/quick-image-editor) | Adds headpats, speech bubbles and other silly effects to a picture before you send it. | 6 |
+| [ReactionMessages](extensions/reaction-messages) | Writes a word below a message with letter emoji as reactions. |  |
 | [ReadAllNotificationsButton](extensions/read-all-notifications-button) | Adds a button that marks all your servers as read. | 1 |
 | [RelationshipNotifier](extensions/relationship-notifier) | Tells you when a friend, group or server removes you, or when you lose a role. | 1 |
 | [ServerEmojiDumper](extensions/server-emoji-dumper) | Downloads all emoji and stickers of a server. | 1 |

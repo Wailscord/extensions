@@ -1,0 +1,4 @@
+.reaction-messages-preview { display: flex; flex-wrap: wrap; gap: 4px; min-height: 32px; margin-top: 16px; }
+.reaction-messages-preview img { width: 32px; height: 32px; object-fit: contain; }
+.reaction-messages-preview[data-busy] img { opacity: 0.4; }
+.reaction-messages-preview[data-busy] img[data-done] { opacity: 1; }
