@@ -3,8 +3,8 @@
   "api": 1,
   "id": "pinned-icon",
   "name": "PinnedIcon",
-  "version": "1.0.0",
-  "description": "Shows a pin on every pinned message.",
+  "version": "1.0.1",
+  "description": "Shows a pin on pinned messages.",
   "author": "Wailscord",
   "frontend": "dist/index.js",
   "styles": [

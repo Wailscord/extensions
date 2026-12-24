@@ -3,8 +3,8 @@
   "api": 1,
   "id": "server-emoji-dumper",
   "name": "ServerEmojiDumper",
-  "version": "1.0.0",
-  "description": "Downloads all emoji and stickers of a server as one ZIP file. Right-click the server to start.",
+  "version": "1.0.1",
+  "description": "Downloads all emoji and stickers of a server.",
   "author": "Wailscord",
   "tools": [
     {

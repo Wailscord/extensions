@@ -3,8 +3,8 @@
   "api": 1,
   "id": "copy-file-contents",
   "name": "CopyFileContents",
-  "version": "1.0.0",
-  "description": "Adds a button to text files in messages that copies their whole content.",
+  "version": "1.0.1",
+  "description": "Adds a button that copies everything in a text file.",
   "author": "Wailscord",
   "frontend": "dist/index.js"
 }

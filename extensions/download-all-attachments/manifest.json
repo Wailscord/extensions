@@ -3,8 +3,8 @@
   "api": 1,
   "id": "download-all-attachments",
   "name": "DownloadAllAttachments",
-  "version": "1.0.0",
-  "description": "Adds a button to messages with several files that saves all of them into a folder. Files with the same name are kept.",
+  "version": "1.0.1",
+  "description": "Saves all files of a message at once.",
   "author": "Wailscord",
   "settings": [
     {

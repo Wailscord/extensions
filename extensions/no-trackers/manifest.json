@@ -3,8 +3,8 @@
   "api": 1,
   "id": "no-trackers",
   "name": "NoTrackers",
-  "version": "1.0.0",
-  "description": "Automatically removes tracking elements from links you send. The rest of the link stays as it is.",
+  "version": "1.0.1",
+  "description": "Removes tracking from the links you send.",
   "author": "Wailscord",
   "permissions": ["network", "storage"],
   "settings": [

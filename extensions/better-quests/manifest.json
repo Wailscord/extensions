@@ -3,8 +3,8 @@
   "api": 1,
   "id": "better-quests",
   "name": "BetterQuests",
-  "version": "1.0.0",
-  "description": "Sorts and filters the Quests page, tells you about new quests, and hides the parts of quests that annoy you, or quests as a whole.",
+  "version": "1.0.1",
+  "description": "Sorts and filters quests, tells you about new ones and hides the parts that annoy you.",
   "author": "Wailscord",
   "permissions": [
     "discord.read",

@@ -3,8 +3,8 @@
   "api": 1,
   "id": "google-fonts",
   "name": "GoogleFonts",
-  "version": "1.0.0",
-  "description": "Uses any font from Google Fonts for the client.",
+  "version": "1.0.1",
+  "description": "Changes Wailscord's font to any from Google Fonts.",
   "author": "Wailscord",
   "permissions": [
     "network",

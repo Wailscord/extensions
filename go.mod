@@ -3,7 +3,7 @@ module github.com/Wailscord/extensions
 go 1.27.1
 
 require (
-	github.com/Wailscord/app/sdk v1.1.0
+	github.com/Wailscord/app/sdk v1.2.0
 	github.com/bodgit/sevenzip v1.6.5
 	github.com/klauspost/compress v1.21.0
 	github.com/nwaples/rardecode/v2 v2.4.6

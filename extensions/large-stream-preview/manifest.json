@@ -3,8 +3,8 @@
   "api": 1,
   "id": "large-stream-preview",
   "name": "LargeStreamPreview",
-  "version": "1.0.0",
-  "description": "Opens the preview picture of a stream in full size. Right-click someone who streams and choose View Stream Preview.",
+  "version": "1.0.1",
+  "description": "Opens the preview of a stream in full size.",
   "author": "Wailscord",
   "permissions": [
     "discord.read"

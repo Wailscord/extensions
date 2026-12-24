@@ -3,8 +3,8 @@
   "api": 1,
   "id": "read-all-notifications-button",
   "name": "ReadAllNotificationsButton",
-  "version": "1.0.0",
-  "description": "Adds a button to the server list that marks everything in your servers as read, and your DMs too if you want.",
+  "version": "1.0.1",
+  "description": "Adds a button that marks all your servers as read.",
   "author": "Wailscord",
   "permissions": [
     "discord.write"

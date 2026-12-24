@@ -3,8 +3,8 @@
   "api": 1,
   "id": "archive-previews",
   "name": "ArchivePreviews",
-  "version": "1.0.0",
-  "description": "Shows what is inside ZIP, RAR, 7z, TAR, GZ, BZ2, XZ and ZST files without saving them. It stops and warns you if an archive looks like a ZIP bomb.",
+  "version": "1.0.1",
+  "description": "Shows what's inside ZIP, RAR, 7z and other archives before you download them.",
   "author": "Wailscord",
   "permissions": [
     "discord.read",

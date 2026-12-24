@@ -3,8 +3,8 @@
   "api": 1,
   "id": "ghosted",
   "name": "Ghosted",
-  "version": "1.0.0",
-  "description": "Shows a small ghost beside a DM when the last message is from the other person and you haven't answered.",
+  "version": "1.0.1",
+  "description": "Shows a ghost next to DMs you haven't answered.",
   "author": "Wailscord",
   "permissions": [
     "discord.read",

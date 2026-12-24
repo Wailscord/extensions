@@ -3,8 +3,8 @@
   "api": 1,
   "id": "declutter",
   "name": "Declutter",
-  "version": "1.0.0",
-  "description": "Hides parts of the client you don't need to chat, such as the shop, boosts, tips, offers and profile effects. You choose which ones.",
+  "version": "1.0.1",
+  "description": "Hides parts of the client you don't need for chatting, such as the shop and boosts.",
   "author": "Wailscord",
   "settings": [
     {

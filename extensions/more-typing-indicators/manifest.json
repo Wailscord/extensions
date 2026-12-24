@@ -3,8 +3,8 @@
   "api": 1,
   "id": "more-typing-indicators",
   "name": "MoreTypingIndicators",
-  "version": "1.0.0",
-  "description": "Shows in the channel list where someone is typing. The home button turns into a typing indicator while someone types in one of your DMs.",
+  "version": "1.0.1",
+  "description": "Shows which channels and DMs someone is typing in.",
   "author": "Wailscord",
   "settings": [
     {

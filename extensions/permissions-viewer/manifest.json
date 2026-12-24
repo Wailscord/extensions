@@ -3,8 +3,8 @@
   "api": 1,
   "id": "permissions-viewer",
   "name": "PermissionsViewer",
-  "version": "1.0.0",
-  "description": "Shows the permissions of a member or channel, and of the roles of a server. For each permission of a member it says which role gives it.",
+  "version": "1.0.1",
+  "description": "Shows what someone may do in a server or channel and which role allows it.",
   "author": "Wailscord",
   "settings": [
     {

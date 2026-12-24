@@ -3,8 +3,8 @@
   "api": 1,
   "id": "friend-codes",
   "name": "FriendCodes",
-  "version": "1.0.0",
-  "description": "Creates links that add you as a friend. They are on the Add Friend page.",
+  "version": "1.0.1",
+  "description": "Creates links that add you as a friend.",
   "author": "Wailscord",
   "permissions": [
     "discord.read",

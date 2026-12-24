@@ -3,8 +3,8 @@
   "api": 1,
   "id": "relationship-notifier",
   "name": "RelationshipNotifier",
-  "version": "1.0.0",
-  "description": "Tells you when a friend, group chat or server removes you, or when you lose a role. It also finds what happened while Wailscord was closed.",
+  "version": "1.0.1",
+  "description": "Tells you when a friend, group or server removes you, or when you lose a role.",
   "author": "Wailscord",
   "permissions": [
     "discord.read",

@@ -3,8 +3,8 @@
   "api": 1,
   "id": "copy-emoji-markdown",
   "name": "CopyEmojiMarkdown",
-  "version": "1.0.0",
-  "description": "Copies an emoji as the text Discord uses for it, for example <:blobcatcozy:1026533070955872337>. Right-click an emoji in the emoji picker.",
+  "version": "1.0.1",
+  "description": "Lets you right-click an emoji in the picker to copy its Markdown, such as <:name:id>.",
   "author": "Wailscord",
   "settings": [
     {

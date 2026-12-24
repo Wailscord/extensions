@@ -3,8 +3,8 @@
   "api": 1,
   "id": "edit-attachments",
   "name": "EditAttachments",
-  "version": "1.0.0",
-  "description": "Adds files to a message while you edit it. AI agents can also list, add, change and remove the files of your messages.",
+  "version": "1.0.1",
+  "description": "Lets you add files to a message you already sent.",
   "author": "Wailscord",
   "permissions": [
     "discord.read",

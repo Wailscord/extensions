@@ -3,8 +3,8 @@
   "api": 1,
   "id": "silent-typing",
   "name": "SilentTyping",
-  "version": "1.0.0",
-  "description": "Hide that you are typing. A button in the message box switches it for each channel.",
+  "version": "1.0.1",
+  "description": "Hides that you're typing.",
   "author": "Wailscord",
   "permissions": [
     "storage"

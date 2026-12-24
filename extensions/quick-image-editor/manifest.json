@@ -3,7 +3,7 @@
   "api": 1,
   "id": "quick-image-editor",
   "name": "QuickImageEditor",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Turns a picture into a headpat GIF or gives it a speech bubble before you send it.",
   "author": "Wailscord",
   "permissions": [

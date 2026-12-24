@@ -3,8 +3,8 @@
   "api": 1,
   "id": "drag-mentions",
   "name": "DragMentions",
-  "version": "1.0.0",
-  "description": "Drop users, channels, or servers into chat to insert mentions or invites. It asks before it creates an invite.",
+  "version": "1.0.1",
+  "description": "Lets you drag people, channels and servers into the chat to mention or share them.",
   "author": "Wailscord",
   "platforms": [
     "macos",

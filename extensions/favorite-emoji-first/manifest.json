@@ -3,8 +3,8 @@
   "api": 1,
   "id": "favorite-emoji-first",
   "name": "FavoriteEmojiFirst",
-  "version": "1.0.0",
-  "description": "Puts your favorite emoji first in the emoji suggestions. You can also give an emoji other names.",
+  "version": "1.0.1",
+  "description": "Puts your favorite emoji first in the emoji suggestions.",
   "author": "Wailscord",
   "permissions": [
     "storage"

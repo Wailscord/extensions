@@ -3,8 +3,8 @@
   "api": 1,
   "id": "disable-call-idle",
   "name": "DisableCallIdle",
-  "version": "1.0.0",
-  "description": "Keeps you in a DM call when you are alone in it. Discord normally hangs up after 3 minutes.",
+  "version": "1.0.1",
+  "description": "Keeps you in a DM call after everyone else has left.",
   "author": "Wailscord",
   "frontend": "dist/index.js"
 }

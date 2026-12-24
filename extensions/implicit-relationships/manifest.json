@@ -3,8 +3,8 @@
   "api": 1,
   "id": "implicit-relationships",
   "name": "ImplicitRelationships",
-  "version": "1.0.0",
-  "description": "Adds an Implicit tab to the Friends page. It lists people you often interact with who aren't your friends, according to Discord.",
+  "version": "1.0.1",
+  "description": "Lists the people you interact with often who aren't your friends.",
   "author": "Wailscord",
   "permissions": [
     "discord.read"

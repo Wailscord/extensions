@@ -3,8 +3,8 @@
   "api": 1,
   "id": "greet-sticker-picker",
   "name": "GreetStickerPicker",
-  "version": "1.0.0",
-  "description": "Lets you choose the sticker for \"Wave to say hi!\". Right-click the button to see all of them.",
+  "version": "1.0.1",
+  "description": "Lets you right-click \"Wave to say hi!\" to choose the sticker it sends.",
   "author": "Wailscord",
   "permissions": [
     "discord.write"

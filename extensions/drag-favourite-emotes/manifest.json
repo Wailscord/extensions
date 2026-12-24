@@ -3,8 +3,8 @@
   "api": 1,
   "id": "drag-favourite-emotes",
   "name": "DragFavouriteEmotes",
-  "version": "1.0.0",
-  "description": "Changes the order of your favorite emoji. Drag them in the emoji picker, or arrange them in the settings.",
+  "version": "1.0.1",
+  "description": "Lets you drag your favorite emoji into any order.",
   "author": "Wailscord",
   "permissions": [
     "discord.write"

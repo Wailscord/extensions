@@ -3,8 +3,8 @@
   "api": 1,
   "id": "better-typing-indicators",
   "name": "BetterTypingIndicators",
-  "version": "1.0.0",
-  "description": "Shows pictures and role colors of the people in the typing indicator, and names people even when many are typing.",
+  "version": "1.0.1",
+  "description": "Shows the pictures and role colors of the people who are typing.",
   "author": "Wailscord",
   "settings": [
     {

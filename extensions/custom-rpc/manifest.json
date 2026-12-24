@@ -3,8 +3,8 @@
   "api": 1,
   "id": "custom-rpc",
   "name": "CustomRPC",
-  "version": "1.0.0",
-  "description": "Shows an activity of your choice in your status, with your own text, pictures, buttons and time.",
+  "version": "1.0.1",
+  "description": "Shows an activity you made up in your status.",
   "author": "Wailscord",
   "permissions": [
     "discord.read",

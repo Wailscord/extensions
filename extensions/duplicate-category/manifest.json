@@ -3,8 +3,8 @@
   "api": 1,
   "id": "duplicate-category",
   "name": "DuplicateCategory",
-  "version": "1.0.0",
-  "description": "Duplicates a category with its permissions and all of its channels. Wailscord itself can only duplicate the category.",
+  "version": "1.0.1",
+  "description": "Duplicates a category together with its channels.",
   "author": "Wailscord",
   "permissions": [
     "discord.read",

@@ -3,8 +3,8 @@
   "api": 1,
   "id": "friendship-badges",
   "name": "FriendshipBadges",
-  "version": "1.0.0",
-  "description": "Adds a badge to the profiles of your friends that shows how long you have been friends.",
+  "version": "1.0.1",
+  "description": "Shows on your friends' profiles how long you've been friends.",
   "author": "Wailscord",
   "settings": [
     {

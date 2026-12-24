@@ -3,8 +3,8 @@
   "api": 1,
   "id": "channel-badges",
   "name": "ChannelBadges",
-  "version": "1.0.0",
-  "description": "Adds a small badge with the type to each channel in a server, such as Text, Voice, Forum or Rules.",
+  "version": "1.0.1",
+  "description": "Labels each channel with its type, such as Text, Voice or Forum.",
   "author": "Wailscord",
   "settings": [
     {

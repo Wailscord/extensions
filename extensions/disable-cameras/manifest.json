@@ -3,8 +3,8 @@
   "api": 1,
   "id": "disable-cameras",
   "name": "DisableCameras",
-  "version": "1.0.0",
-  "description": "Hides everyone's camera in calls until you turn it on. Streams still show.",
+  "version": "1.0.1",
+  "description": "Hides everyone's camera in calls until you turn it on.",
   "author": "Wailscord",
   "frontend": "dist/index.js"
 }

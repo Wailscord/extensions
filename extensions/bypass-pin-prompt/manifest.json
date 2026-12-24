@@ -3,8 +3,8 @@
   "api": 1,
   "id": "bypass-pin-prompt",
   "name": "BypassPinPrompt",
-  "version": "1.0.0",
-  "description": "Pins messages right away, without asking you to confirm.",
+  "version": "1.0.1",
+  "description": "Pins messages without asking you to confirm.",
   "author": "Wailscord",
   "settings": [
     {

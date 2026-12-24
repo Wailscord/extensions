@@ -3,8 +3,8 @@
   "api": 1,
   "id": "visual-audio-player",
   "name": "VisualAudioPlayer",
-  "version": "1.0.0",
-  "description": "Shows the sound of audio files as moving bars and a wave while they play.",
+  "version": "1.0.1",
+  "description": "Shows audio files as moving bars and a wave while they play.",
   "author": "Wailscord",
   "settings": [
     {

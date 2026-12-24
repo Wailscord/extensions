@@ -3,8 +3,8 @@
   "api": 1,
   "id": "more-gif-providers",
   "name": "MoreGifProviders",
-  "version": "1.0.0",
-  "description": "Searches Tenor and GIPHY in the GIF picker too, not only Klipy. Choose the providers beside the search field.",
+  "version": "1.0.1",
+  "description": "Adds Tenor and GIPHY to the GIF picker.",
   "author": "Wailscord",
   "permissions": [
     "discord.read",

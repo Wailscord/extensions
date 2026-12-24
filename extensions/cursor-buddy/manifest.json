@@ -3,8 +3,8 @@
   "api": 1,
   "id": "cursor-buddy",
   "name": "CursorBuddy",
-  "version": "1.0.0",
-  "description": "Adds a small companion that follows your cursor. Choose a cat or another sprite, any emoji, a sticker or your own picture.",
+  "version": "1.0.1",
+  "description": "Adds a cat, an emoji or your own picture that follows your cursor.",
   "author": "Wailscord",
   "permissions": [
     "storage"

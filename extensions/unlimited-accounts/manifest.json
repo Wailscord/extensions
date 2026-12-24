@@ -3,8 +3,8 @@
   "api": 1,
   "id": "unlimited-accounts",
   "name": "UnlimitedAccounts",
-  "version": "1.0.0",
-  "description": "Lets you save more than 5 accounts for quick switching.",
+  "version": "1.0.1",
+  "description": "Lets you save more than 5 accounts.",
   "author": "Wailscord",
   "settings": [
     {

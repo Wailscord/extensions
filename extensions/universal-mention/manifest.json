@@ -3,8 +3,8 @@
   "api": 1,
   "id": "universal-mention",
   "name": "UniversalMention",
-  "version": "1.0.0",
-  "description": "Mention any user, regardless of channel access. The suggestions after an @ also contain people who are not in the channel or server.",
+  "version": "1.0.1",
+  "description": "Suggests people from outside the server when you type @.",
   "author": "Wailscord",
   "settings": [
     {

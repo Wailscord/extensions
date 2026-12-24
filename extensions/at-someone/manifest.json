@@ -3,8 +3,8 @@
   "api": 1,
   "id": "at-someone",
   "name": "AtSomeone",
-  "version": "1.0.0",
-  "description": "Adds @someone, which can be used to mention a random person. Wailscord picks the person when you send the message.",
+  "version": "1.0.1",
+  "description": "Adds @someone, which mentions a random person.",
   "author": "Wailscord",
   "tools": [
     {

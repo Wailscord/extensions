@@ -3,8 +3,8 @@
   "api": 1,
   "id": "gif-links",
   "name": "GifLinks",
-  "version": "1.0.0",
-  "description": "Makes picking a GIF insert its link into the message box instead of sending it right away.",
+  "version": "1.0.1",
+  "description": "Puts the link of a GIF into the message box so you can add text before you send it.",
   "author": "Wailscord",
   "frontend": "dist/index.js"
 }

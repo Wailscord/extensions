@@ -3,8 +3,8 @@
   "api": 1,
   "id": "dearrow",
   "name": "Dearrow",
-  "version": "1.0.0",
-  "description": "Replaces sensational titles and thumbnails of YouTube videos with better ones from the DeArrow community.",
+  "version": "1.0.1",
+  "description": "Replaces clickbait titles and thumbnails of YouTube videos with better ones from DeArrow.",
   "author": "Wailscord",
   "permissions": [
     "network"

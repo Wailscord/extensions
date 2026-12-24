@@ -3,8 +3,8 @@
   "api": 1,
   "id": "no-onboarding-delay",
   "name": "NoOnboardingDelay",
-  "version": "1.0.0",
-  "description": "Skips the 3 second welcome picture before the questions of a new server.",
+  "version": "1.0.1",
+  "description": "Skips the 3 second welcome picture before a new server's questions.",
   "author": "Wailscord",
   "frontend": "dist/index.js"
 }

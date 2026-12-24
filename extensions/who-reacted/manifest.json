@@ -3,8 +3,8 @@
   "api": 1,
   "id": "who-reacted",
   "name": "WhoReacted",
-  "version": "1.0.0",
-  "description": "Shows the avatars of the people who reacted next to each reaction.",
+  "version": "1.0.1",
+  "description": "Shows the avatars of the people who reacted beside each reaction.",
   "author": "Wailscord",
   "permissions": [
     "discord.read"

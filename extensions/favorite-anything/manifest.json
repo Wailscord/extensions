@@ -3,8 +3,8 @@
   "api": 1,
   "id": "favorite-anything",
   "name": "FavoriteAnything",
-  "version": "1.0.0",
-  "description": "Adds any picture, video or file from a chat to your favorites, like GIFs. Find and send them again from the tab Favorites in the picker.",
+  "version": "1.0.1",
+  "description": "Adds pictures, videos and files to your favorites, like GIFs.",
   "author": "Wailscord",
   "permissions": [
     "discord.read",

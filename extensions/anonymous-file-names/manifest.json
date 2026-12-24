@@ -3,8 +3,8 @@
   "api": 1,
   "id": "anonymous-file-names",
   "name": "AnonymousFileNames",
-  "version": "1.0.0",
-  "description": "Automatically anonymizes file names when uploading files. A button on each file in the message box keeps its real name.",
+  "version": "1.0.1",
+  "description": "Hides the real names of the files you upload.",
   "author": "Wailscord",
   "settings": [
     {

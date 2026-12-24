@@ -3,8 +3,8 @@
   "api": 1,
   "id": "draft-navigator",
   "name": "DraftNavigator",
-  "version": "1.0.0",
-  "description": "Search unsent drafts, preview their text, and jump to the channel.",
+  "version": "1.0.1",
+  "description": "Helps you find the messages you started but never sent.",
   "author": "Wailscord",
   "settings": [
     {

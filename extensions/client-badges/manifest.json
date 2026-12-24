@@ -3,8 +3,8 @@
   "api": 1,
   "id": "client-badges",
   "name": "ClientBadges",
-  "version": "1.0.0",
-  "description": "Shows the badges that other Discord client mods give their users and contributors, such as Vencord, BetterDiscord and Aliucord.",
+  "version": "1.0.1",
+  "description": "Shows the badges that Vencord, BetterDiscord and other client mods give their users.",
   "author": "Wailscord",
   "permissions": [
     "network"

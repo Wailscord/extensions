@@ -3,8 +3,8 @@
   "api": 1,
   "id": "auto-server-settings",
   "name": "AutoServerSettings",
-  "version": "1.0.0",
-  "description": "Applies your own notification and privacy settings to each server you join. You can also apply them to a server from its menu.",
+  "version": "1.0.1",
+  "description": "Applies your notification and privacy settings to every server you join.",
   "author": "Wailscord",
   "permissions": [
     "discord.write"

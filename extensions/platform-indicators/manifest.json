@@ -3,8 +3,8 @@
   "api": 1,
   "id": "platform-indicators",
   "name": "PlatformIndicators",
-  "version": "1.0.0",
-  "description": "Shows the phone icon for people on their phone in every status, such as idle, do not disturb and streaming. Discord shows it only for online.",
+  "version": "1.0.1",
+  "description": "Shows who is on their phone, even when they're idle or on Do Not Disturb.",
   "author": "Wailscord",
   "frontend": "dist/index.js"
 }

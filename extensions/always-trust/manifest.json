@@ -3,8 +3,8 @@
   "api": 1,
   "id": "always-trust",
   "name": "AlwaysTrust",
-  "version": "1.0.0",
-  "description": "Opens links and files without asking first. Domains that Discord blocks as harmful still show a warning.",
+  "version": "1.1.0",
+  "description": "Opens links and files without asking first.",
   "author": "Wailscord",
   "settings": [
     {
@@ -20,6 +20,13 @@
       "description": "Opens file types that can contain a program right away.",
       "type": "bool",
       "default": true
+    },
+    {
+      "key": "blocked",
+      "label": "Trust blocked websites",
+      "description": "Opens sites that Discord blocks as harmful too.",
+      "type": "bool",
+      "default": false
     }
   ],
   "frontend": "dist/index.js"

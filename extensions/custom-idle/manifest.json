@@ -3,8 +3,8 @@
   "api": 1,
   "id": "custom-idle",
   "name": "CustomIdle",
-  "version": "1.0.0",
-  "description": "Changes how long it takes until your status turns to idle, or turns that off.",
+  "version": "1.0.1",
+  "description": "Changes how long it takes until you show as idle.",
   "author": "Wailscord",
   "settings": [
     {
