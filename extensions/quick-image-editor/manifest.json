@@ -3,7 +3,7 @@
   "api": 1,
   "id": "quick-image-editor",
   "name": "QuickImageEditor",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Adds headpats, speech bubbles and other silly effects to a picture before you send it.",
   "author": "Wailscord",
   "permissions": [

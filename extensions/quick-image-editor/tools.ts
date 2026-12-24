@@ -41,7 +41,7 @@ export function withDefaults<T extends object>(standard: T, given: object, rules
   return options;
 }
 
-const COLOR = /^#[0-9a-f]{6}$/i, FILL = /^(transparent|discord|#[0-9a-f]{6})$/i;
+const COLOR = /^#[0-9a-f]{6}$/i, FILL = /^(transparent|discord|#[0-9a-fA-F]{6})$/;
 const PETPET_RULES: Rules<PetpetOptions> = { speed: [5, 50], size: [48, 512], scale: [20, 200], x: [-80, 80], y: [-100, 80], handX: [-100, 100], handY: [-100, 100], handScale: [20, 200] };
 const GEOMETRY_RULES: Rules<GeometryOptions> = { shape: SHAPES, spin: SPINS, tilt: [-90, 90], zoom: [20, 200], seconds: [1, 6], size: [48, 512], fill: FILL };
 const SPINNING_RULES: Rules<SpinningOptions> = { spin: AXES, seconds: [1, 6], size: [48, 512], fill: FILL };

@@ -45,6 +45,12 @@ test.each(SHAPES)("%s is closed, lit from outside and fits into the picture", (s
     expect(covered).toBeGreaterThan(SIZE * SIZE * 0.05);
     expect(edge.some(([x, y]) => at(x, y)[3] > 0)).toBe(false);
   }
+  const spot = (index: number) => { const { x, y, z } = mesh.vertices[index]; return [x, y, z].map((value) => Math.round(value * 1e4) + 0).join(); };
+  const edges = new Map<string, number>();
+  for (const corners of mesh.faces.map((face) => face.map(spot)).filter((face) => new Set(face).size === 3)) {
+    corners.forEach((from, i) => { const key = [from, corners[(i + 1) % 3]].sort().join(" "); edges.set(key, (edges.get(key) ?? 0) + 1); });
+  }
+  expect([...edges.values()].every((count) => count === 2)).toBe(true);
   const outward = mesh.vertices.filter(({ x, y, z, nx, ny, nz }) => {
     const ring = shape === "donut" ? 0.62 / Math.hypot(x, z) : 0;
     return (x - x * ring) * nx + y * ny + (z - z * ring) * nz > 0;
@@ -57,6 +63,8 @@ test("the spongecube starts over with the whole picture and shows something in a
   expect(covered.filter((count) => count === 0)).toHaveLength(1);
   for (const frame of [5, 17, 23, 32, 39]) expect(covered[frame]).toBe(SIZE * SIZE);
   expect(covered[14]).toBeLessThan(SIZE * SIZE / 2);
+  const wide = storyboard(1, 1 / 3);
+  for (let i = 10; i < 17; i++) expect(shoot(...wide(i)).covered).toBeGreaterThan(SIZE * SIZE * 0.01);
 });
 
 test("a spinning picture is mirrored for half of the turn and never vanishes", () => {

@@ -1,4 +1,4 @@
-import { useLayoutEffect } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { UploadButton, defineExtension } from "@wailscord/api";
 import { IncognitoIcon } from "./IncognitoIcon";
 import { anonymousName } from "./names";
@@ -11,16 +11,23 @@ export default defineExtension(({ composer, hooks, settings, ui }) => {
     const original = originals.get(file);
     const next = original ?? new File([file], anonymousName(file.name, settings.get()), { type: file.type, lastModified: file.lastModified });
     if (!original) originals.set(next, file);
-    composer.replaceFile(channelId, file, next);
+    return composer.replaceFile(channelId, file, next);
   }
 
   function NameButton({ channelId, file }: { channelId: string; file: File }) {
     const { always } = settings.use();
     const original = originals.get(file) ?? file, anonymous = original !== file;
-    useLayoutEffect(() => { if (wanted(original) !== anonymous) exchange(channelId, file); }, [always, channelId, file]);
+    const last = useRef(original);
+    useLayoutEffect(() => {
+      const choice = choices.get(last.current);
+      if (choice !== undefined && !choices.has(original)) choices.set(original, choice);
+      last.current = original;
+      if (wanted(original) !== anonymous) exchange(channelId, file);
+    }, [always, channelId, file]);
     const toggle = () => {
+      const before = wanted(original);
       choices.set(original, !anonymous);
-      exchange(channelId, file);
+      if (!exchange(channelId, file)) choices.set(original, before);
     };
     return <UploadButton label={anonymous ? "Keep File Name" : "Anonymize File Name"} pressed={anonymous} onClick={toggle}>
       <IncognitoIcon off={!anonymous} />

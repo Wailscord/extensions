@@ -17,17 +17,24 @@ test("a GIF keeps its size, speed and transparent background in every frame", as
   const gif = decode(content), frames = decodeFrames(content);
   expect(gif).toMatchObject({ width: SIZE, height: SIZE, looped: true });
   expect(frames.map(({ delay }) => delay)).toEqual([60, 60]);
-  expect(pixel(frames[0].data, 0)[0]).toBeGreaterThan(200);
+  expect(pixel(frames[0].data, 1)[0]).toBeGreaterThan(200);
   expect(pixel(frames[0].data, 40)[3]).toBe(0);
-  expect(pixel(frames[1].data, 0)[2]).toBeGreaterThan(200);
+  expect(pixel(frames[1].data, 1)[2]).toBeGreaterThan(200);
   expect(pixel(frames[1].data, 15)[3]).toBe(0);
 });
 
 test("half transparent edges become solid or empty instead of black", async () => {
   const content = await encodeGif(SIZE, SIZE, [frame(20, [250, 250, 250, 200]), frame(20, [250, 250, 250, 60])]);
   const [first, second] = decodeFrames(content);
-  expect(pixel(first.data, 0)[0]).toBeGreaterThan(200);
-  expect(pixel(second.data, 0)[3]).toBe(0);
+  expect(pixel(first.data, 1)[0]).toBeGreaterThan(200);
+  expect(pixel(second.data, 1)[3]).toBe(0);
+});
+
+test("a full picture after an empty one doesn't get lost", async () => {
+  const full = () => frame(SIZE * SIZE, [250, 0, 0, 255]);
+  const frames = decodeFrames(await encodeGif(SIZE, SIZE, [full(), full(), frame(10, [250, 0, 0, 255]), full(), full()]));
+  for (const i of [0, 1, 3, 4]) expect(pixel(frames[i].data, 60)[3]).toBe(255);
+  expect(pixel(frames[2].data, 60)[3]).toBe(0);
 });
 
 test("only a GIF with several pictures counts as an animation", async () => {

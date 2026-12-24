@@ -1,4 +1,4 @@
-import { useEffect, useRef, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useRef, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import type { Size } from "./loop";
 
 export interface Part {
@@ -23,20 +23,22 @@ const percent = (value: number) => `${value * 100}%`;
 const inside = (value: number) => percent(Math.min(1, Math.max(0, value)));
 
 function pulling(start: () => Pull | undefined) {
-  let pull: { apply: Pull; x: number; y: number; box: DOMRect } | undefined;
+  let pull: { apply: Pull; pointer: number; x: number; y: number; box: DOMRect } | undefined;
+  const end = (event: PointerEvent<HTMLElement>) => { if (event.pointerId === pull?.pointer) pull = undefined; };
   return {
     onPointerDown: (event: PointerEvent<HTMLElement>) => {
+      if (pull) return event.stopPropagation();
       const apply = start(), box = event.currentTarget.closest(".quick-image-editor-stage")?.getBoundingClientRect();
       if (!apply || !box || event.button !== 0) return;
       event.stopPropagation();
       event.currentTarget.setPointerCapture(event.pointerId);
-      pull = { apply, x: event.clientX, y: event.clientY, box };
+      pull = { apply, pointer: event.pointerId, x: event.clientX, y: event.clientY, box };
     },
     onPointerMove: (event: PointerEvent<HTMLElement>) => {
-      if (pull) pull.apply((event.clientX - pull.x) / pull.box.width, (event.clientY - pull.y) / pull.box.height);
+      if (pull?.pointer === event.pointerId) pull.apply((event.clientX - pull.x) / pull.box.width, (event.clientY - pull.y) / pull.box.height);
     },
-    onPointerUp: () => { pull = undefined; },
-    onPointerCancel: () => { pull = undefined; },
+    onPointerUp: end,
+    onPointerCancel: end,
   };
 }
 
@@ -62,7 +64,7 @@ function usePart({ x, y, width = 0, height = 0, move, resize }: Part) {
 
 function Corner({ part, sides: [across, down] }: { part: Part; sides: readonly [number, number] }) {
   const { x, y, width = 0, height = 0, resize } = part;
-  const pull = usePull(() => resize && ((dx, dy) => resize(Math.max(SMALLEST, width + 2 * across * dx), Math.max(SMALLEST, height + 2 * down * dy))));
+  const pull = usePull(() => resize && ((dx, dy) => resize(Math.max(Math.min(SMALLEST, width), width + 2 * across * dx), Math.max(Math.min(SMALLEST, height), height + 2 * down * dy))));
   return <span className="quick-image-editor-corner" aria-hidden data-diagonal={across === down ? "down" : "up"} {...pull}
     style={{ left: inside(x + across * width / 2), top: inside(y + down * height / 2) }} />;
 }
@@ -100,7 +102,7 @@ export function Stage({ size: { width, height }, parts, frames, delay, draw }: S
     return () => clearInterval(timer);
   }, [draw, frames, delay, width, height]);
   const areas = parts.filter((part) => !isDot(part));
-  return <div className="quick-image-editor-stage">
+  return <div className="quick-image-editor-stage" style={{ "--aspect": width / height } as CSSProperties}>
     <canvas ref={canvas} className="quick-image-editor-canvas" width={width} height={height} role="img" aria-label="Preview" />
     <div className="quick-image-editor-areas">{areas.map((part) => <Area key={part.id} part={part} />)}</div>
     {areas.map((part) => part.resize && CORNERS.map((sides) => <Corner key={part.id + sides.join()} part={part} sides={sides} />))}

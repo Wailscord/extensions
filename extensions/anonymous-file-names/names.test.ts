@@ -19,6 +19,12 @@ test("random names have the chosen length", () => {
   expect(anonymousName("cat.png", { method: "random", length: 0 })).toMatch(/^[0-9a-z]{7}\.png$/);
 });
 
+test("a fixed name with an ending doesn't double it", () => {
+  expect(anonymousName("LICENSE", { method: "fixed", name: "image.png" })).toBe("image");
+  expect(anonymousName("cat.jpg", { method: "fixed", name: "image.png" })).toBe("image.jpg");
+  expect(anonymousName("cat.jpg", { method: "fixed", name: "v1.2" })).toBe("v1.2.jpg");
+});
+
 test("an empty fixed name still gives a name", () => {
   expect(anonymousName("cat.png", { method: "fixed", name: " " })).toBe("file.png");
 });

@@ -80,7 +80,7 @@ export function storyboard(halfWidth: number, halfHeight: number) {
     if (frame === 8) return [place(whole, { y: -h * 0.72, z: 0.05, turnZ: -4, turnX: -14 })];
     if (frame === 9) return [];
     if (frame >= 10 && frame < 17) {
-      const parts = cube({ ...FALL[frame - 10], scale: small });
+      const at = FALL[frame - 10], parts = cube({ ...at, y: (at.y ?? 0) * h, scale: small });
       return [...parts, ...parts.map((part) => mirrored(part, floor))];
     }
     if (frame >= 18 && frame < 23) return [place(whole, { z: -0.1, ...SPIN[frame - 18] }), ...flying(shards, FLIGHT[frame - 18])];

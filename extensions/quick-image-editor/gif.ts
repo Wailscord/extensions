@@ -7,12 +7,20 @@ export interface Frame {
 
 const MAX_PIXELS = 12_000_000;
 
-export function solid(data: Uint8ClampedArray): void {
-  for (let i = 3; i < data.length; i += 4) data[i] = data[i] < 128 ? 0 : 255;
+export function simplify(data: Uint8ClampedArray): boolean {
+  let open = false;
+  for (let i = 0; i < data.length; i += 4) {
+    for (let channel = i; channel < i + 3; channel++) data[channel] = data[channel] & 248 | data[channel] >> 5;
+    data[i + 3] = data[i + 3] < 128 ? 0 : 255;
+    open ||= data[i + 3] === 0;
+  }
+  return open;
 }
 
 export async function encodeGif(width: number, height: number, frames: Frame[]): Promise<ArrayBuffer> {
-  for (const { data } of frames) solid(data);
+  let open = false;
+  for (const { data } of frames) open = simplify(data) || open;
+  if (open) for (const { data } of frames) data[3] = 0;
   return encode({ width, height, frames, maxColors: 255 });
 }
 

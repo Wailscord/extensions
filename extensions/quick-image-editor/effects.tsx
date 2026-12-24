@@ -6,7 +6,7 @@ import { Choice, ColorField, FillField, PlainOrColor, Range, clamp } from "./fie
 import { GEOMETRY, geometry, type GeometryOptions } from "./geometry";
 import { HAND_BOX } from "./hand";
 import { discordColor, makeLoop, makeStill } from "./images";
-import { canvasOf, fitted, type Loop, type Picture, type Still } from "./loop";
+import { canvasOf, fitted, shrunk, type Loop, type Picture, type Still } from "./loop";
 import { PETPET, handPlace, petpet, pictureBox, type PetpetOptions } from "./petpet";
 import { SPINNING, spinning, type SpinningOptions } from "./spinning";
 import { SPONGECUBE, spongecube, type SpongecubeOptions } from "./spongecube";
@@ -37,6 +37,7 @@ export interface Effect {
 
 const PREVIEW = 360;
 const round = (value: number) => Math.round(value * 10) / 10;
+const growth = (width: number, height: number, oldWidth: number, oldHeight: number) => (width * oldWidth + height * oldHeight) / (oldWidth ** 2 + oldHeight ** 2);
 
 function useStage<T>({ effect }: Definition<T>, picture: Picture, options: T) {
   return useMemo(() => {
@@ -45,7 +46,7 @@ function useStage<T>({ effect }: Definition<T>, picture: Picture, options: T) {
       const { loop } = effect, own = loop.size(options, picture), size = fitted(own.width, own.height, PREVIEW);
       return { size, frames: loop.frames(options), delay: loop.delay(options), draw: loop.painter(picture, size, options, chat) };
     }
-    const { still } = effect, shown = { ...picture, ...fitted(picture.width, picture.height, 2 * PREVIEW) }, size = still.size(options, shown);
+    const { still } = effect, shown = { ...picture, ...shrunk(picture.width, picture.height, 2 * PREVIEW) }, size = still.size(options, shown);
     return { size, frames: 1, delay: 0, draw: (context: CanvasRenderingContext2D) => {
       context.clearRect(0, 0, size.width, size.height);
       still.draw(context, shown, options, chat);
@@ -86,14 +87,14 @@ const headpat = effect<PetpetOptions>({
       id: "picture", label: "Picture", ...center, width: box.width, height: box.height,
       move: (x, y) => change({ x: round(clamp(options.x + (x - center.x) * 100, -80, 80)), y: round(clamp(options.y + (y - center.y) * 100, -100, 80)) }),
       resize(width, height) {
-        const scale = Math.round(clamp(options.scale * (width / box.width + height / box.height) / 2, 20, 200));
+        const scale = Math.round(clamp(options.scale * growth(width, height, box.width, box.height), 20, 200));
         change({ scale, y: round(options.y + box.height * (scale / options.scale - 1) * 50) });
       },
     }, {
       id: "hand", label: "Hand", ...over, width: wide, height: high,
       move: (x, y) => change({ handX: round(clamp(options.handX + (x - over.x) * 100, -100, 100)), handY: round(clamp(options.handY + (y - over.y) * 100, -100, 100)) }),
       resize(width, height) {
-        const handScale = Math.round(clamp(options.handScale * (width / wide + height / high) / 2, 20, 200)), grown = (handScale / options.handScale - 1) * hand.scale * 100;
+        const handScale = Math.round(clamp(options.handScale * growth(width, height, wide, high), 20, 200)), grown = (handScale / options.handScale - 1) * hand.scale * 100;
         change({ handScale, handX: round(options.handX - middle.x * grown), handY: round(options.handY - middle.y * grown) });
       },
     }];
@@ -136,10 +137,14 @@ const suspect = effect<CircleOptions>({
   parts(options, picture, change) {
     const { x, y, width, height, arrows, fry, inner, outer, captionX, captionY, captionSize } = options, longest = Math.max(picture.width, picture.height);
     const text = captionLayout(ruler ??= canvasOf({ width: 1, height: 1 }).context, picture, options), wide = text.width / picture.width, high = text.height / picture.height;
-    const side = x < 50 ? 1 : -1, across = longest / picture.width, along = longest / picture.height;
+    const flat = picture.width >= picture.height, across = longest / picture.width, along = longest / picture.height;
+    const side = (flat ? x : y) < 50 ? 1 : -1;
     const radius = (id: "inner" | "outer", label: string, value: number, min: number, max: number): Part[] => [
       { id: `${id}-ring`, label, look: "ring", x: x / 100, y: y / 100, width: value * across / 50, height: value * along / 50 },
-      { id, label, look: "dot", x: (x + side * value * across) / 100, y: y / 100, move: (px) => change({ [id]: round(clamp((px * 100 - x) * side / across, min, max)) }) },
+      {
+        id, label, look: "dot", x: (x + (flat ? side * value : 0)) / 100, y: (y + (flat ? 0 : side * value)) / 100,
+        move: (px, py) => change({ [id]: round(clamp((flat ? px * 100 - x : py * 100 - y) * side, min, max)) }),
+      },
     ];
     return [
       ...fry ? [...radius("outer", "Fully fried from here", outer, inner, 150), ...radius("inner", "Clean up to here", inner, 0, outer)] : [],
@@ -151,7 +156,7 @@ const suspect = effect<CircleOptions>({
       ...options.caption.trim() ? [{
         id: "caption", label: "Caption", x: captionX / 100, y: captionY / 100, width: wide, height: high,
         move: (px: number, py: number) => change({ captionX: round(clamp(px * 100, 0, 100)), captionY: round(clamp(py * 100, 0, 100)) }),
-        resize: (w: number, h: number) => change({ captionSize: round(clamp(captionSize * (w / wide + h / high) / 2, 3, 50)) }),
+        resize: (w: number, h: number) => change({ captionSize: round(clamp(captionSize * growth(w, h, wide, high), 3, 50)) }),
       }] : [],
       ...arrows.map((arrow, i): Part => ({
         id: `arrow-${i}`, label: `Arrow ${i + 1}`, look: "dot", x: arrow.x / 100, y: arrow.y / 100,
