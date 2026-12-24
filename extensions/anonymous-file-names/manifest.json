@@ -3,7 +3,7 @@
   "api": 1,
   "id": "anonymous-file-names",
   "name": "AnonymousFileNames",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Hides the real names of the files you upload.",
   "author": "Wailscord",
   "settings": [
@@ -23,7 +23,7 @@
         },
         {
           "value": "timestamp",
-          "label": "Time of the upload"
+          "label": "Current time"
         }
       ]
     },

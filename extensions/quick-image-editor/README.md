@@ -1,11 +1,17 @@
 # QuickImageEditor
 
-Edits a picture that waits in the message box. Click the magic wand on it.
+Adds an effect to a picture that waits in the message box. Click the magic wand on it, choose an effect, and drag its parts on the picture to move them or their corners to resize them.
 
-- Headpat makes a GIF of a hand that pats the picture. You can change the speed, the size and the position.
-- Speech Bubble cuts a bubble into the picture, so that it seems to say the message above or below it. You can move the tail and fill the bubble with the color of your chat. A transparent bubble fits every theme. It works with moving GIFs too.
+- Headpat makes a GIF of a hand that pats the picture.
+- Speech Bubble cuts a bubble into the picture, so that it seems to say the message above or below it. If the bubble covers too much, add room above the picture. A transparent bubble fits every theme.
+- Unnecessary Circle points at something with a circle, arrows and a caption. It can also deep fry the picture around that spot.
+- Spinning turns the picture around like a sheet of paper.
+- Geometry puts the picture on a rotating cube, prism, pyramid, ball, coin, cylinder or donut.
+- Spongecube makes the picture swing around on a cube, fall down, shatter and slide apart.
 
-AI agents can use the tools `send_petpet` and `send_speech_bubble` with a user's avatar or a picture from a message.
+Speech Bubble and Unnecessary Circle keep moving GIFs moving. The other effects use their first picture.
+
+AI agents have a tool for each effect and can use it on a user's avatar or a picture from a message.
 
 The GIFs are made with [modern-gif](https://github.com/qq15725/modern-gif).
 

@@ -61,7 +61,7 @@ The last column says how many tools an extension has for AI agents. They work wi
 | [PinnableDMs](extensions/pinnable-dms) | Pins DMs and groups to the top of your list and sorts them into categories. | 3 |
 | [PinnedIcon](extensions/pinned-icon) | Shows a pin on pinned messages. |  |
 | [PlatformIndicators](extensions/platform-indicators) | Shows who is on their phone, even when they're idle or on Do Not Disturb. |  |
-| [QuickImageEditor](extensions/quick-image-editor) | Turns a picture into a headpat GIF or gives it a speech bubble before you send it. | 2 |
+| [QuickImageEditor](extensions/quick-image-editor) | Adds headpats, speech bubbles and other silly effects to a picture before you send it. | 6 |
 | [ReadAllNotificationsButton](extensions/read-all-notifications-button) | Adds a button that marks all your servers as read. | 1 |
 | [RelationshipNotifier](extensions/relationship-notifier) | Tells you when a friend, group or server removes you, or when you lose a role. | 1 |
 | [ServerEmojiDumper](extensions/server-emoji-dumper) | Downloads all emoji and stickers of a server. | 1 |

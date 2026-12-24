@@ -3,8 +3,8 @@
   "api": 1,
   "id": "quick-image-editor",
   "name": "QuickImageEditor",
-  "version": "1.0.1",
-  "description": "Turns a picture into a headpat GIF or gives it a speech bubble before you send it.",
+  "version": "1.1.0",
+  "description": "Adds headpats, speech bubbles and other silly effects to a picture before you send it.",
   "author": "Wailscord",
   "permissions": [
     "discord.read",
@@ -54,21 +54,39 @@
           },
           "scale": {
             "type": "number",
-            "minimum": 50,
-            "maximum": 150,
+            "minimum": 20,
+            "maximum": 200,
             "description": "Size of the patted picture in percent, 100 by default"
           },
           "x": {
             "type": "number",
-            "minimum": -50,
-            "maximum": 50,
+            "minimum": -80,
+            "maximum": 80,
             "description": "Moves the picture right, in percent of the GIF"
           },
           "y": {
             "type": "number",
-            "minimum": -50,
-            "maximum": 50,
+            "minimum": -100,
+            "maximum": 80,
             "description": "Moves the picture down, in percent of the GIF"
+          },
+          "hand_x": {
+            "type": "number",
+            "minimum": -100,
+            "maximum": 100,
+            "description": "Moves the hand right, in percent of the GIF"
+          },
+          "hand_y": {
+            "type": "number",
+            "minimum": -100,
+            "maximum": 100,
+            "description": "Moves the hand down, in percent of the GIF"
+          },
+          "hand_scale": {
+            "type": "number",
+            "minimum": 20,
+            "maximum": 200,
+            "description": "Size of the hand in percent, 100 by default"
           },
           "text": {
             "type": "string",
@@ -144,11 +162,411 @@
           },
           "fill": {
             "type": "string",
+            "pattern": "^(transparent|discord|#[0-9a-fA-F]{6})$",
+            "description": "Color of the bubble: transparent, discord for the color of the user's chat, or a color such as #ff0000. Transparent by default."
+          },
+          "room": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Makes the picture taller by this many percent, so that the bubble covers less of it. 0 by default."
+          },
+          "room_color": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "description": "Color of the added room, such as #ffffff. Without it the edge of the picture is repeated."
+          },
+          "text": {
+            "type": "string",
+            "description": "Message to send with it"
+          }
+        }
+      },
+      "references": [
+        {
+          "argument": "channel_id",
+          "kind": "channel",
+          "access": "write"
+        },
+        {
+          "argument": "user_id",
+          "kind": "user"
+        },
+        {
+          "argument": "attachment",
+          "kind": "attachment"
+        }
+      ],
+      "frontend": true
+    },
+    {
+      "name": "send_unnecessary_circle",
+      "title": "Send unnecessary circle",
+      "description": "Draws a circle, arrows and a caption around a spot on a user's avatar or a picture, like a clickbait thumbnail, and sends it to a channel. Give either user_id or attachment.",
+      "class": "write",
+      "input": {
+        "type": "object",
+        "required": [
+          "channel_id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "description": "ID of the channel to send it to"
+          },
+          "user_id": {
+            "type": "string",
+            "description": "ID of the user whose avatar to use"
+          },
+          "attachment": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "string"
+            },
+            "description": "Channel ID, message ID and attachment ID of the picture to use, in this order"
+          },
+          "x": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Center of the circle in percent from the left, 30 by default"
+          },
+          "y": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Center of the circle in percent from the top, 38 by default"
+          },
+          "width": {
+            "type": "number",
+            "minimum": 4,
+            "maximum": 150,
+            "description": "Width of the circle in percent of the picture, 32 by default"
+          },
+          "height": {
+            "type": "number",
+            "minimum": 4,
+            "maximum": 150,
+            "description": "Height of the circle in percent of the picture, 40 by default"
+          },
+          "line": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 8,
+            "description": "Width of the lines in percent of the picture, 2 by default"
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "description": "Color of the circle and the arrows, #ff0000 by default"
+          },
+          "arrows": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5,
+            "description": "Number of arrows, 2 by default"
+          },
+          "caption": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "\"Who is he?\" by default. Empty for no caption."
+          },
+          "caption_x": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Center of the caption in percent from the left, 60 by default"
+          },
+          "caption_y": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Center of the caption in percent from the top, 86 by default"
+          },
+          "caption_size": {
+            "type": "number",
+            "minimum": 3,
+            "maximum": 50,
+            "description": "Height of the letters in percent of the picture, 14 by default"
+          },
+          "caption_color": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "description": "#ff0000 by default"
+          },
+          "deep_fry": {
+            "type": "boolean",
+            "description": "Ruins the picture around the circle. Off by default."
+          },
+          "inner": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 150,
+            "description": "Radius around the circle's center that stays clean, in percent of the picture, 25 by default"
+          },
+          "outer": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 150,
+            "description": "Radius from which the picture is fully fried, 60 by default"
+          },
+          "strength": {
+            "type": "number",
+            "minimum": 10,
+            "maximum": 100,
+            "description": "Strength of the deep fry in percent, 80 by default"
+          },
+          "text": {
+            "type": "string",
+            "description": "Message to send with it"
+          }
+        }
+      },
+      "references": [
+        {
+          "argument": "channel_id",
+          "kind": "channel",
+          "access": "write"
+        },
+        {
+          "argument": "user_id",
+          "kind": "user"
+        },
+        {
+          "argument": "attachment",
+          "kind": "attachment"
+        }
+      ],
+      "frontend": true
+    },
+    {
+      "name": "send_spinning",
+      "title": "Send spinning picture",
+      "description": "Makes a GIF of a user's avatar or a picture that turns around like a sheet of paper, and sends it to a channel. Give either user_id or attachment.",
+      "class": "write",
+      "input": {
+        "type": "object",
+        "required": [
+          "channel_id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "description": "ID of the channel to send it to"
+          },
+          "user_id": {
+            "type": "string",
+            "description": "ID of the user whose avatar to use"
+          },
+          "attachment": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "string"
+            },
+            "description": "Channel ID, message ID and attachment ID of the picture to use, in this order"
+          },
+          "spin": {
+            "type": "string",
             "enum": [
-              "transparent",
-              "discord"
+              "sideways",
+              "forward"
             ],
-            "description": "Transparent by default. With discord the bubble has the color of the user's chat."
+            "description": "Direction, sideways by default"
+          },
+          "seconds": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 6,
+            "description": "Seconds for one turn, 2 by default"
+          },
+          "size": {
+            "type": "number",
+            "minimum": 48,
+            "maximum": 512,
+            "description": "Longest side in pixels, 256 by default"
+          },
+          "fill": {
+            "type": "string",
+            "pattern": "^(transparent|discord|#[0-9a-fA-F]{6})$",
+            "description": "Background: transparent, discord for the color of the user's chat, or a color such as #ff0000. Transparent by default."
+          },
+          "text": {
+            "type": "string",
+            "description": "Message to send with it"
+          }
+        }
+      },
+      "references": [
+        {
+          "argument": "channel_id",
+          "kind": "channel",
+          "access": "write"
+        },
+        {
+          "argument": "user_id",
+          "kind": "user"
+        },
+        {
+          "argument": "attachment",
+          "kind": "attachment"
+        }
+      ],
+      "frontend": true
+    },
+    {
+      "name": "send_geometry",
+      "title": "Send rotating shape",
+      "description": "Makes a GIF of a rotating 3D shape that is covered with a user's avatar or a picture, and sends it to a channel. Give either user_id or attachment.",
+      "class": "write",
+      "input": {
+        "type": "object",
+        "required": [
+          "channel_id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "description": "ID of the channel to send it to"
+          },
+          "user_id": {
+            "type": "string",
+            "description": "ID of the user whose avatar to use"
+          },
+          "attachment": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "string"
+            },
+            "description": "Channel ID, message ID and attachment ID of the picture to use, in this order"
+          },
+          "shape": {
+            "type": "string",
+            "enum": [
+              "cube",
+              "prism",
+              "pyramid",
+              "sphere",
+              "coin",
+              "cylinder",
+              "donut"
+            ],
+            "description": "cube by default"
+          },
+          "spin": {
+            "type": "string",
+            "enum": [
+              "sideways",
+              "forward",
+              "tumble"
+            ],
+            "description": "Direction, sideways by default. tumble is both."
+          },
+          "tilt": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90,
+            "description": "Tilts the shape toward the viewer, in degrees, 20 by default"
+          },
+          "zoom": {
+            "type": "number",
+            "minimum": 20,
+            "maximum": 200,
+            "description": "Size of the shape in percent, 100 by default"
+          },
+          "seconds": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 6,
+            "description": "Seconds for one turn, 3 by default"
+          },
+          "size": {
+            "type": "number",
+            "minimum": 48,
+            "maximum": 512,
+            "description": "Width and height in pixels, 256 by default"
+          },
+          "fill": {
+            "type": "string",
+            "pattern": "^(transparent|discord|#[0-9a-fA-F]{6})$",
+            "description": "Background: transparent, discord for the color of the user's chat, or a color such as #ff0000. Transparent by default."
+          },
+          "text": {
+            "type": "string",
+            "description": "Message to send with it"
+          }
+        }
+      },
+      "references": [
+        {
+          "argument": "channel_id",
+          "kind": "channel",
+          "access": "write"
+        },
+        {
+          "argument": "user_id",
+          "kind": "user"
+        },
+        {
+          "argument": "attachment",
+          "kind": "attachment"
+        }
+      ],
+      "frontend": true
+    },
+    {
+      "name": "send_spongecube",
+      "title": "Send spongecube",
+      "description": "Makes a GIF in which a user's avatar or a picture swings around on a cube, falls down, shatters and slides apart, and sends it to a channel. Give either user_id or attachment.",
+      "class": "write",
+      "input": {
+        "type": "object",
+        "required": [
+          "channel_id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "description": "ID of the channel to send it to"
+          },
+          "user_id": {
+            "type": "string",
+            "description": "ID of the user whose avatar to use"
+          },
+          "attachment": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "string"
+            },
+            "description": "Channel ID, message ID and attachment ID of the picture to use, in this order"
+          },
+          "speed": {
+            "type": "number",
+            "minimum": 5,
+            "maximum": 30,
+            "description": "Pictures per second, 10 by default"
+          },
+          "size": {
+            "type": "number",
+            "minimum": 48,
+            "maximum": 512,
+            "description": "Longest side in pixels, 256 by default"
+          },
+          "fill": {
+            "type": "string",
+            "pattern": "^(transparent|discord|#[0-9a-fA-F]{6})$",
+            "description": "Background: transparent, discord for the color of the user's chat, or a color such as #ff0000. #000000 by default."
           },
           "text": {
             "type": "string",

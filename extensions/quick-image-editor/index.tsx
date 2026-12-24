@@ -12,7 +12,7 @@ export default defineExtension((ctx) => {
       if (composer.replaceFile(channelId, file, next)) close();
       else ui.toast("Could not replace the picture", { kind: "error" });
     }} />);
-    return <UploadButton label="Add Headpat or Speech Bubble" onClick={edit}><MagicWandIcon size="xs" color="currentColor" /></UploadButton>;
+    return <UploadButton label="Add Effect" onClick={edit}><MagicWandIcon size="xs" color="currentColor" /></UploadButton>;
   });
   registerTools(ctx);
 });
