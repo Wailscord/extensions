@@ -1,0 +1,10 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "token-auth",
+  "name": "TokenAuth",
+  "version": "1.0.0",
+  "description": "Lets you add an account in the account switcher with its token.",
+  "author": "Wailscord",
+  "frontend": "dist/index.js"
+}

@@ -66,6 +66,7 @@ The last column says how many tools an extension has for AI agents. They work wi
 | [RelationshipNotifier](extensions/relationship-notifier) | Tells you when a friend, group or server removes you, or when you lose a role. | 1 |
 | [ServerEmojiDumper](extensions/server-emoji-dumper) | Downloads all emoji and stickers of a server. | 1 |
 | [SilentTyping](extensions/silent-typing) | Hides that you're typing. |  |
+| [TokenAuth](extensions/token-auth) | Lets you add an account in the account switcher with its token. |  |
 | [UniversalMention](extensions/universal-mention) | Suggests people from outside the server when you type @. |  |
 | [UnlimitedAccounts](extensions/unlimited-accounts) | Lets you save more than 5 accounts. |  |
 | [VisualAudioPlayer](extensions/visual-audio-player) | Shows audio files as moving bars and a wave while they play. |  |
