@@ -8,9 +8,30 @@ const PAUSE = 1500;
 const LONGEST_TIMER = 2 ** 31 - 1;
 
 type Last = NonNullable<Conversation["lastMessage"]>;
+type Emoji = { id?: string | null; name?: string | null };
+
+interface ReactionEvent {
+  channel_id: string;
+  message_id: string;
+  user_id?: string;
+  burst?: boolean;
+  emoji?: Emoji;
+}
+
+const reactionKey = ({ id, name }: Emoji, burst: boolean) => `${id ?? name}:${burst}`;
+
+function ownReactions({ reactions = [] }: Message): Set<string> {
+  const own = new Set<string>();
+  for (const { emoji, me, me_burst } of reactions) {
+    if (me) own.add(reactionKey(emoji, false));
+    if (me_burst) own.add(reactionKey(emoji, true));
+  }
+  return own;
+}
 
 export class Tracker {
   private readonly last = new Map<string, Last>();
+  private readonly reactions = new Map<string, Set<string>>();
   private dismissed: Record<string, string> = {};
   private readonly listeners = new Set<() => void>();
   private stopped = false;
@@ -34,6 +55,15 @@ export class Tracker {
       if (this.last.get(channel_id)?.id !== id) return;
       this.last.delete(channel_id);
       this.changed();
+    });
+    this.ctx.discord.on("MESSAGE_REACTION_ADD", ({ d }) => this.react(d as ReactionEvent, (own, key) => own.add(key)));
+    this.ctx.discord.on("MESSAGE_REACTION_REMOVE", ({ d }) => this.react(d as ReactionEvent, (own, key) => own.delete(key)));
+    this.ctx.discord.on("MESSAGE_REACTION_REMOVE_ALL", ({ d }) => this.editReactions(d as ReactionEvent, (own) => own.clear()));
+    this.ctx.discord.on("MESSAGE_REACTION_REMOVE_EMOJI", ({ d }) => {
+      const event = d as ReactionEvent;
+      this.editReactions(event, (own) => {
+        for (const burst of [false, true]) own.delete(reactionKey(event.emoji ?? {}, burst));
+      });
     });
     await this.loadRecent();
   }
@@ -71,12 +101,27 @@ export class Tracker {
     await this.ctx.storage.set("dismissed", this.dismissed);
   }
 
-  private shorten({ id, author }: Message): Last {
-    return { id, authorId: author.id, bot: author.bot === true, at: timestampFromId(id) };
+  private shorten(message: Message): Last {
+    const { id, author } = message;
+    return { id, authorId: author.id, bot: author.bot === true, at: timestampFromId(id), reacted: ownReactions(message).size > 0 };
   }
 
   private note(message: Message) {
     this.last.set(message.channel_id, this.shorten(message));
+    this.reactions.set(message.channel_id, ownReactions(message));
+    this.changed();
+  }
+
+  private react(event: ReactionEvent, edit: (own: Set<string>, key: string) => void) {
+    if (event.user_id !== this.ctx.data.getCurrentUser()?.id) return;
+    this.editReactions(event, (own) => edit(own, reactionKey(event.emoji ?? {}, event.burst === true)));
+  }
+
+  private editReactions({ channel_id, message_id }: ReactionEvent, edit: (own: Set<string>) => void) {
+    const last = this.last.get(channel_id), own = this.reactions.get(channel_id);
+    if (!own || last?.id !== message_id) return;
+    edit(own);
+    this.last.set(channel_id, { ...last, reacted: own.size > 0 });
     this.changed();
   }
 

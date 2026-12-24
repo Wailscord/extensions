@@ -1,7 +1,7 @@
 export interface Conversation {
   id: string;
   group: boolean;
-  lastMessage?: { id: string; authorId: string; bot: boolean; at: number };
+  lastMessage?: { id: string; authorId: string; bot: boolean; at: number; reacted: boolean };
 }
 
 export interface Rules {
@@ -15,7 +15,7 @@ export interface Rules {
 }
 
 function waitsForAnswer({ id, group, lastMessage }: Conversation, { me, groups, bots, dismissed }: Rules): boolean {
-  if (!lastMessage || lastMessage.authorId === me || dismissed[id] === lastMessage.id) return false;
+  if (!lastMessage || lastMessage.authorId === me || lastMessage.reacted || dismissed[id] === lastMessage.id) return false;
   return (!group || groups) && (!lastMessage.bot || bots);
 }
 

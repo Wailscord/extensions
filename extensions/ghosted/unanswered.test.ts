@@ -4,11 +4,13 @@ import { isUnanswered, nextChange, type Conversation, type Rules } from "./unans
 
 const HOUR = 3_600_000;
 const rules: Rules = { me: "me", now: 100 * HOUR, groups: true, bots: false, showAfter: 0, hideAfter: 0, dismissed: {} };
-const chat = (change: Partial<NonNullable<Conversation["lastMessage"]>> = {}, group = false): Conversation => ({ id: "c", group, lastMessage: { id: "m", authorId: "you", bot: false, at: 50 * HOUR, ...change } });
+const chat = (change: Partial<NonNullable<Conversation["lastMessage"]>> = {}, group = false): Conversation => ({ id: "c", group, lastMessage: { id: "m", authorId: "you", bot: false, at: 50 * HOUR, reacted: false, ...change } });
 
 test("a ghost appears only for an unanswered message", () => {
   expect(isUnanswered(chat(), rules)).toBe(true);
   expect(isUnanswered(chat({ authorId: "me" }), rules)).toBe(false);
+  expect(isUnanswered(chat({ reacted: true }), rules)).toBe(false);
+  expect(nextChange(chat({ reacted: true }), { ...rules, showAfter: 90 * HOUR })).toBeUndefined();
   expect(isUnanswered({ id: "c", group: false }, rules)).toBe(false);
 });
 

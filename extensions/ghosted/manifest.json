@@ -3,7 +3,7 @@
   "api": 1,
   "id": "ghosted",
   "name": "Ghosted",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Shows a ghost next to DMs you haven't answered.",
   "author": "Wailscord",
   "permissions": [
