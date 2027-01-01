@@ -38,7 +38,6 @@ The last column says how many tools an extension has for AI agents. They work wi
 | [DisableCameras](extensions/disable-cameras) | Hides everyone's camera in calls until you turn it on. |  |
 | [DownloadAllAttachments](extensions/download-all-attachments) | Saves all files of a message at once. |  |
 | [DraftNavigator](extensions/draft-navigator) | Helps you find the messages you started but never sent. | 3 |
-| [DragFavouriteEmotes](extensions/drag-favourite-emotes) | Lets you drag your favorite emoji into any order. |  |
 | [DragMentions](extensions/drag-mentions) | Lets you drag people, channels and servers into the chat to mention or share them. |  |
 | [DuplicateCategory](extensions/duplicate-category) | Duplicates a category together with its channels. | 1 |
 | [EditAttachments](extensions/edit-attachments) | Lets you add files to a message you already sent. | 4 |
@@ -79,7 +78,7 @@ The last column says how many tools an extension has for AI agents. They work wi
 
 [VoiceMessageTranscriber](https://github.com/Wailscord/voice-message-transcriber) has its own repository, because it comes with a speech model runtime.
 
-Some plugins you may look for are part of Wailscord itself. It shows the crown of a server's owner everywhere, and it records voice messages.
+Some plugins you may look for are part of Wailscord itself. It shows the crown of a server's owner everywhere, it records voice messages, and you can drag your favorite emoji into any order.
 
 ## Development
 
